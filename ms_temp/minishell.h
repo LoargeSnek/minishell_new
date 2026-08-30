@@ -1,0 +1,154 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minishell.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/06/11 13:08:32 by flaltens          #+#    #+#             */
+/*   Updated: 2026/08/03 17:06:16 by fscharf          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef MINISHELL_H
+# define MINISHELL_H
+
+# include "libft/libft.h"
+# include "ms_parsing.h"
+# include <complex.h>
+# include <fcntl.h>
+# include <readline/readline.h>
+# include <stdio.h>
+# include <stdlib.h>
+# include <string.h>
+# include <sys/ioctl.h>
+# include <unistd.h>
+# include <signal.h>
+
+extern int	g_signal_global_variable;
+
+typedef struct s_fds
+{
+	int		std_in;
+	int		std_out;
+}			t_fds;
+
+typedef struct s_bc
+{
+	t_data	*data;
+	t_env	*env;
+}			t_bc;
+
+typedef struct s_fr_c
+{
+	char	**args;
+	int		*fds;
+	int		hd;
+}			t_fr_c;
+
+t_data		*tokenizer_main(char *input, char **env);
+char		**make_args_export(t_data *data);
+int			output_main(t_data *data, t_env *env, int heredoc);
+int			builtin(t_bc bc, char **args, int child, int hd);
+int			prep_redir(t_bc bc, int *static_var, int hd);
+void		freelist(t_data *list);
+void		signals_and_such(void);
+void		free_array(char **env);
+int			ft_strcmp(const char *s1, const char *s2);
+void		freeenv(t_env **list);
+void		signalhandler(int sig_int);
+
+char		*get_value(char *arg);
+
+void		reset_free_list(t_data *data);
+char		*set_variables(char **argv);
+
+//single_run_utils
+void		first_handler(t_data *data, int *first, int *static_var);
+int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr,
+				int *first);
+
+//bc utils
+t_bc		make_bc(t_data *data, t_env *env);
+t_fr_c		make_fr(char **args, int *fds, int hd);
+
+//main helpers
+t_env		*create_env_list(char **envp);
+char		*loop_message(void);
+char		**list_to_arr(t_env *env);
+char		*status_expand(char *str, int status);
+void		reset_ignore(t_env *env);
+int			is_in_squotes(char *s, int start, int end);
+
+//signals
+void		signal_exec_handler(int sig_int);
+
+// heredoc
+int			initiate_heredoc(t_data *r, t_env *env);
+char		**get_eofs(t_data *data);
+void		free_eofs(char **eofs);
+t_data		*fetch_heredoc(t_data *data);
+
+// check_rd
+int			check_rd(t_data *data, char m);
+void		check_rd_exit(t_data *data, char m);
+
+// single_run
+void		single_run(t_data *data, t_env *env, int *static_var, int hd);
+void		single_run_b(t_bc bc, int *std, int *static_var, int hd);
+void		single_run_c(t_bc bc, int *std, int *static_var, int hd);
+
+// final_run
+int			final_run(t_bc bc, char **args, int *fds, int hd);
+
+// piping_utils
+void		make_pipes_c(t_bc bc, char **args, int *fds, int hd);
+void		make_pipes_b(t_bc bc, char **args, int hd);
+int			find_pipe(t_data *data);
+
+// making args/env
+char		**make_env_array(t_env *env);
+char		**make_args(t_data *data);
+
+// cmd
+void		cmd(char *cmd, char **args, t_env *env);
+
+// output_main utils
+void		find_next_cmd(t_data **data);
+void		closefds(int p[2], int in, int out);
+int			is_command(t_bc bc, int *in_out, int hd, char **args);
+void		del_ignores(t_env **env);
+
+// builtin_utils.c
+char		*get_value(char *arg);
+char		*get_name(char *arg);
+int			ft_strcmp(const char *s1, const char *s2);
+t_env		*fetch(char *name, t_env *env);
+
+// export
+int			ft_export(char **arg, t_env *env);
+void		ft_export_no_args(t_env *env);
+int			is_valid_identifier(char *s);
+int			islegalenvname(char *s);
+int			find_equals(char *arg);
+
+// env
+int			ft_env(t_env *env, char **args);
+
+// pwd
+int			ft_pwd(t_env *env);
+
+// unset
+int			ft_unset(t_env *env, char **args);
+
+// echo
+int			ft_echo(t_data *args);
+
+// exit
+int			valid_exit(char **args, int status, int *exitcode);
+void		actual_exit(t_env *env, int *exitcode, int child);
+
+// cd
+int			ft_cd(char **arg, t_env *env);
+
+#endif

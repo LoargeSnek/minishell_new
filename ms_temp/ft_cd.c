@@ -1,0 +1,109 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_cd.c                                            :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/31 14:54:08 by flaltens          #+#    #+#             */
+/*   Updated: 2026/07/31 14:54:10 by flaltens         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+static int	go_to_home(t_env *env)
+{
+	t_env	*pwd;
+	t_env	*o_pwd;
+	t_env	*home;
+	char	buf[PATH_MAX];
+
+	pwd = fetch("PWD", env);
+	o_pwd = fetch("OLDPWD", env);
+	home = fetch("HOME", env);
+	if (chdir(get_value(home->str)) == -1)
+	{
+		ft_putstr_fd("minishell: cd: ", 2);
+		ft_putstr_fd(get_value(home->str), 2);
+		ft_putstr_fd(": No such file or directory\n", 2);
+		return (1);
+	}
+	free(o_pwd->str);
+	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
+	free(pwd->str);
+	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
+	return (0);
+}
+
+static int	go_to_oldpwd(t_env *env)
+{
+	char	*tmp;
+	t_env	*pwd;
+	t_env	*o_pwd;
+	char	buf[PATH_MAX];
+
+	pwd = fetch("PWD", env);
+	o_pwd = fetch("OLDPWD", env);
+	tmp = get_value(o_pwd->str);
+	if (tmp == NULL)
+		return (1);
+	if (chdir(tmp) == -1)
+	{
+		ft_putstr_fd("minishell: cd: ", 2);
+		ft_putstr_fd(tmp, 2);
+		ft_putstr_fd(": No such file or directory\n", 2);
+		return (1);
+	}
+	free(o_pwd->str);
+	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
+	free(pwd->str);
+	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
+	ft_printf("%s\n", get_value(pwd->str));
+	return (0);
+}
+
+static int	regular_cd(char **arg, t_env *env)
+{
+	t_env	*pwd;
+	t_env	*o_pwd;
+	char	buf[PATH_MAX];
+
+	pwd = fetch("PWD", env);
+	o_pwd = fetch("OLDPWD", env);
+	if (chdir(arg[0]) == -1)
+	{
+		ft_putstr_fd("minishell: cd: ", 2);
+		ft_putstr_fd(arg[0], 2);
+		ft_putstr_fd(": No such file or directory\n", 2);
+		return (1);
+	}
+	free(o_pwd->str);
+	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
+	free(pwd->str);
+	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
+	return (0);
+}
+
+int	ft_cd(char **arg, t_env *env)
+{
+	if (!arg[0])
+	{
+		if (go_to_home(env) != 0)
+			return (1);
+	}
+	else if (arg[1] != NULL)
+	{
+		ft_putstr_fd("minishell: cd: too many arguments\n", 2);
+		return (1);
+	}
+	else if (ft_strncmp(arg[0], "-", 2) == 0)
+	{
+		if (go_to_oldpwd(env) != 0)
+			return (1);
+	}
+	else
+		if (regular_cd(arg, env) != 0)
+			return (1);
+	return (0);
+}

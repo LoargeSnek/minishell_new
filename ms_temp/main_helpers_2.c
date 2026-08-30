@@ -1,0 +1,68 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main_helpers_2.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/08/18 12:34:31 by flaltens          #+#    #+#             */
+/*   Updated: 2026/08/18 12:34:34 by flaltens         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+
+char	**list_to_arr(t_env *env)
+{
+	char	**ret;
+	int		i;
+
+	i = 0;
+	ret = (char **)malloc((ft_lstsize(env) + 1) * sizeof(char *));
+	if (!ret)
+		return (NULL);
+	while (env != NULL)
+	{
+		ret[i] = ft_strdup(env->str);
+		i++;
+		env = env->next;
+	}
+	ret[i] = NULL;
+	return (ret);
+}
+
+void	free_array(char **env)
+{
+	int	i;
+
+	i = 0;
+	if (!env)
+		return ;
+	while (env[i] != NULL)
+	{
+		free(env[i]);
+		i++;
+	}
+	free(env);
+}
+
+void	reset_ignore(t_env *env)
+{
+	while (env)
+	{
+		env->ignore = 0;
+		env = env->next;
+	}
+}
+
+char	*loop_message(void)
+{
+	char	*display;
+	char	buf[1024];
+	char	*tmp;
+
+	tmp = ft_strjoin("minishell> ", getcwd(buf, 1024));
+	display = ft_strjoin(tmp, ": ");
+	free(tmp);
+	return (display);
+}

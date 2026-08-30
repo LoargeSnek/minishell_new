@@ -1,0 +1,126 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   single_run.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/07/24 13:04:13 by flaltens          #+#    #+#             */
+/*   Updated: 2026/08/01 23:37:45 by fscharf          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "minishell.h"
+#include "parsing.h"
+#include <stdlib.h>
+
+int	prep_redir2(t_bc bc, int *static_var)
+{
+	while (bc.data)
+	{
+		if (bc.data->type == REDIRIN)
+		{
+			(*static_var) = check_rd(bc.data, 'i');
+			if (*static_var == 1)
+				return (1);
+		}
+		if (bc.data->type == REDIROUT || bc.data->type == APPEND)
+		{
+			(*static_var) = check_rd(bc.data, 'o');
+			if (*static_var == 1)
+				return (1);
+		}
+		if (!bc.data->next || bc.data->next->type == PIPE)
+			break ;
+		bc.data = bc.data->next;
+	}
+	return (0);
+}
+
+int	prep_redir(t_bc bc, int *static_var, int hd)
+{
+	while (bc.data->prev != NULL && bc.data->prev->type != PIPE)
+		bc.data = bc.data->prev;
+	while (bc.data)
+	{
+		if (bc.data->type == HEREDOC)
+		{
+			dup2(hd, 0);
+			break ;
+		}
+		if (!bc.data->next || bc.data->next->type == PIPE)
+			break ;
+		bc.data = bc.data->next;
+	}
+	while (bc.data->prev != NULL && bc.data->prev->type != PIPE)
+		bc.data = bc.data->prev;
+	if (prep_redir2(bc, static_var) == 1)
+		return (1);
+	*static_var = 0;
+	return (0);
+}
+
+void	single_run_b(t_bc bc, int *std, int *static_var, int hd)
+{
+	char	**args;
+
+	args = make_args(bc.data->next);
+	if (!prep_redir(bc, static_var, hd))
+		(*static_var) = builtin(bc, args, 0, hd);
+	dup2(std[0], 0);
+	dup2(std[1], 1);
+	closefds(NULL, std[0], std[1]);
+	free_array(args);
+}
+
+void	single_run_c(t_bc bc, int *std, int *static_var, int hd)
+{
+	pid_t	goo;
+	char	**args;
+
+	args = make_args(bc.data);
+	if (!prep_redir(bc, static_var, hd))
+	{
+		goo = fork();
+		if (goo == 0)
+		{
+			closefds(NULL, std[0], std[1]);
+			if (hd != -1)
+				close(hd);
+			cmd(bc.data->cmd_path, args, bc.env);
+		}
+		waitpid(goo, static_var, 0);
+	}
+	if (WIFEXITED(*static_var))
+		*static_var = WEXITSTATUS(*static_var);
+	else if (WIFSIGNALED(*static_var))
+		*static_var = (WTERMSIG(*static_var));
+	dup2(std[0], 0);
+	dup2(std[1], 1);
+	closefds(NULL, std[0], std[1]);
+	free_array(args);
+}
+
+void	single_run(t_data *data, t_env *env, int *static_var, int hd)
+{
+	int			std[2];
+	int			first;
+	t_bc		bc;
+	t_fr_c		fr;
+
+	bc = make_bc(data, env);
+	std[0] = dup(0);
+	std[1] = dup(1);
+	fr = make_fr(NULL, std, hd);
+	first = 0;
+	while (data)
+	{
+		if (single_run_main_loop(bc, static_var, fr, &first) == 1)
+			return ;
+		data = data->next;
+	}
+	dup2(std[0], 0);
+	dup2(std[1], 1);
+	close(std[0]);
+	close(std[1]);
+}
