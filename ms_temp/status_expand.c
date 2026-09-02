@@ -58,18 +58,21 @@ char	*stitch(char *fh, char *num, char *sh)
 		return (NULL);
 	i = 0;
 	j = 0;
-	while (fh[j] != '\0')
+	while (fh != NULL && fh[j] != '\0')
 		new[i++] = fh[j++];
 	j = 0;
-	while (num[j] != '\0')
+	while (num != NULL && num[j] != '\0')
 		new[i++] = num[j++];
 	j = 0;
-	while (sh[j] != '\0')
+	while (sh != NULL && sh[j] != '\0')
 		new[i++] = sh[j++];
 	new[i] = '\0';
-	free(fh);
-	free(num);
-	free(sh);
+	if (fh)
+		free(fh);
+	if (num)
+		free(num);
+	if (sh)
+		free(sh);
 	return (new);
 }
 

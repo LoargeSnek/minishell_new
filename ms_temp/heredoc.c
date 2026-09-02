@@ -60,7 +60,7 @@ static int	heredoc2(int squotes, char *input, char **envp, int fd)
 		return (-1);
 	}
 	if (!squotes)
-		input = unwrap(input, envp, NULL);
+		input = expand(input, envp);
 	write(fd, input, ft_strlen(input));
 	write(fd, "\n", 1);
 	free(input);

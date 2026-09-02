@@ -32,7 +32,7 @@ enum	e_quotes
 	DQUOTES
 };
 
-enum	e_unwrap
+enum	e_expanded
 {
 	IS,
 	ISNT
@@ -58,5 +58,8 @@ int		pipe_check(char *input);
 int		quote_check(char *input);
 void	skip_quotes(char *input, int *i, char q);
 int		is_ws(char c);
+
+//expansion
+
 
 #endif

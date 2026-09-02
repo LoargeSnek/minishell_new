@@ -46,7 +46,7 @@ typedef struct s_fr_c
 	int		hd;
 }			t_fr_c;
 
-t_data		*tokenizer_main(char *input, char **env);
+//t_data		*tokenizer_main(char *input, char **env);
 char		**make_args_export(t_data *data);
 int			output_main(t_data *data, t_env *env, int heredoc);
 int			builtin(t_bc bc, char **args, int child, int hd);
@@ -87,7 +87,6 @@ void		signal_exec_handler(int sig_int);
 int			initiate_heredoc(t_data *r, t_env *env);
 char		**get_eofs(t_data *data);
 void		free_eofs(char **eofs);
-t_data		*fetch_heredoc(t_data *data);
 
 // check_rd
 int			check_rd(t_data *data, char m);
@@ -150,5 +149,8 @@ void		actual_exit(t_env *env, int *exitcode, int child);
 
 // cd
 int			ft_cd(char **arg, t_env *env);
+
+//heredoc expansion
+char		*stitch(char *fh, char *num, char *sh);
 
 #endif
