@@ -86,13 +86,13 @@ static int	heredoc(int squotes, char **eofs, t_env *env)
 		{
 			if (input)
 				free(input);
-			return (freearr(envp), fd);
+			return (free_array(envp), fd);
 		}
 		if (heredoc2(squotes, input, envp, fd) == -1)
 			break ;
 	}
 	close(fd);
-	return (freearr(envp), 0);
+	return (free_array(envp), 0);
 }
 
 int	initiate_heredoc(t_data *data, t_env *env)

@@ -24,6 +24,11 @@
 # include <sys/ioctl.h>
 # include <unistd.h>
 # include <signal.h>
+# include <readline/history.h>
+# include <dirent.h>
+# include <sys/stat.h>
+# include <sys/types.h>
+# include <sys/wait.h>
 
 extern int	g_signal_global_variable;
 
@@ -62,6 +67,7 @@ char		*get_value(char *arg);
 
 void		reset_free_list(t_data *data);
 char		*set_variables(char **argv);
+int			wordcount(const char *s, char c);
 
 //single_run_utils
 void		first_handler(t_data *data, int *first, int *static_var);
@@ -87,6 +93,7 @@ void		signal_exec_handler(int sig_int);
 int			initiate_heredoc(t_data *r, t_env *env);
 char		**get_eofs(t_data *data);
 void		free_eofs(char **eofs);
+t_data		*fetch_last_heredoc(t_data *data);
 
 // check_rd
 int			check_rd(t_data *data, char m);

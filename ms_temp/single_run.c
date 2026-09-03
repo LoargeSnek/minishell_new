@@ -11,20 +11,18 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parsing.h"
-#include <stdlib.h>
 
 int	prep_redir2(t_bc bc, int *static_var)
 {
 	while (bc.data)
 	{
-		if (bc.data->type == REDIRIN)
+		if (bc.data->type == RDIN)
 		{
 			(*static_var) = check_rd(bc.data, 'i');
 			if (*static_var == 1)
 				return (1);
 		}
-		if (bc.data->type == REDIROUT || bc.data->type == APPEND)
+		if (bc.data->type == RDOUT || bc.data->type == APPEND)
 		{
 			(*static_var) = check_rd(bc.data, 'o');
 			if (*static_var == 1)

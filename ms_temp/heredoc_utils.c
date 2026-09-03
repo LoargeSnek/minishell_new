@@ -58,7 +58,7 @@ char	**get_eofs(t_data *data)
 		{
 			eofs[i] = ft_strdup(runner->next->str);
 			if (!eofs[i])
-				return (freearr(eofs), NULL);
+				return (free_array(eofs), NULL);
 			i++;
 		}
 		runner = runner->next;
@@ -69,7 +69,7 @@ char	**get_eofs(t_data *data)
 
 t_data	*fetch_last_heredoc(t_data *data)
 {
-	while (data)
+	while (data->next)
 		data = data->next;
 	while (data)
 	{

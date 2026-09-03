@@ -43,7 +43,7 @@ void	first_handler(t_data *data, int *first, int *static_var)
 		*first = 1;
 	}
 	if (stat(data->str, &sb) != -1 && S_ISDIR(sb.st_mode)
-		&& !c_ft_strcmp(data->str, ".") && !c_ft_strcmp(data->str,
+		&& !ft_strcmp(data->str, ".") && !ft_strcmp(data->str,
 			".."))
 	{
 		if (data->type == ARG && *first == 0)
@@ -64,16 +64,15 @@ int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *first)
 		single_run_b(bc, fr.fds, static_var, fr.hd);
 		return (1);
 	}
-	else if (bc.data->type == CMD && !c_ft_strcmp(bc.data->str, ".")
-		&& !c_ft_strcmp(bc.data->str, "..") && !c_ft_strcmp(bc.data->str, "/"))
+	else if (bc.data->type == CMD && ft_strcmp(bc.data->str, ".")
+		&& ft_strcmp(bc.data->str, "..") && ft_strcmp(bc.data->str, "/"))
 	{
 		single_run_c(bc, fr.fds, static_var, fr.hd);
 		return (1);
 	}
 	else if (!(*first))
 	{
-		if (bc.data->type != FILENAME && bc.data->type != DELIMITER
-			&& prep_redir(bc, static_var, fr.hd))
+		if (prep_redir(bc, static_var, fr.hd))
 			*first = 1;
 		else
 			first_handler(bc.data, first, static_var);

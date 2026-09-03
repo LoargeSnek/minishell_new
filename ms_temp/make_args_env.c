@@ -26,7 +26,7 @@ char	**make_env_array(t_env *env)
 	{
 		envp[l] = ft_strdup(env->str);
 		if (!envp[l])
-			return (freearr(envp), NULL);
+			return (free_array(envp), NULL);
 		l++;
 		env = env->next;
 	}
@@ -41,8 +41,8 @@ static int	count_args(t_data *data)
 	l = 1;
 	while (data != NULL)
 	{
-		if (data->type == PIPE || data->type == REDIROUT
-			|| data->type == REDIRIN || data->type == HEREDOC
+		if (data->type == PIPE || data->type == RDOUT
+			|| data->type == RDIN || data->type == HEREDOC
 			|| data->type == APPEND)
 			break ;
 		if (data->quotes == NOQUOTES)
@@ -58,13 +58,13 @@ int	make_arg(t_data *runner, char **args, int *l, int *i)
 {
 	char	**tmp;
 
-	if (runner->type == PIPE || runner->type == REDIROUT
-		|| runner->type == REDIRIN || runner->type == HEREDOC
+	if (runner->type == PIPE || runner->type == RDOUT
+		|| runner->type == RDIN || runner->type == HEREDOC
 		|| runner->type == APPEND)
 		return (1);
 	if (runner->quotes == NOQUOTES && runner->str[0] != '\0')
 	{
-		tmp = c_ft_split(runner->str, ' ');
+		tmp = ft_split(runner->str, ' ');
 		while (tmp[*i] != NULL)
 		{
 			args[*l] = ft_strdup(tmp[*i]);
@@ -73,7 +73,7 @@ int	make_arg(t_data *runner, char **args, int *l, int *i)
 				break ;
 			(*l) += 1;
 		}
-		freearr(tmp);
+		free_array(tmp);
 		*i = 0;
 	}
 	else
@@ -99,7 +99,7 @@ char	**make_args(t_data *data)
 		if (make_arg(runner, args, &l, &i) == 1)
 			break ;
 		if (args && args[l] == NULL)
-			return (freearr(args), NULL);
+			return (free_array(args), NULL);
 		else if (!args)
 			return (NULL);
 		l++;
@@ -122,13 +122,13 @@ char	**make_args_export(t_data *data)
 	l = 0;
 	while (runner != NULL)
 	{
-		if (runner->type == PIPE || runner->type == REDIROUT
-			|| runner->type == REDIRIN || runner->type == HEREDOC
+		if (runner->type == PIPE || runner->type == RDOUT
+			|| runner->type == RDIN || runner->type == HEREDOC
 			|| runner->type == APPEND)
 			break ;
 		args[l] = ft_strdup(runner->str);
 		if (!args[l])
-			return (freearr(args), NULL);
+			return (free_array(args), NULL);
 		l++;
 		runner = runner->next;
 	}

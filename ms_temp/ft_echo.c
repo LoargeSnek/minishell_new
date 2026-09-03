@@ -37,7 +37,7 @@ static void	echo_extended(char *arg, char **args, int mode)
 			write(1, args[i], ft_strlen(args[i]));
 			i++;
 		}
-		freearr(args);
+		free_array(args);
 	}
 }
 
@@ -91,7 +91,7 @@ int	ft_echo(t_data *args)
 	while (args != NULL && args->type == ARG)
 	{
 		if (args->quotes == NOQUOTES)
-			echo_extended(NULL, c_ft_split(args->str, ' '), 1);
+			echo_extended(NULL, ft_split(args->str, ' '), 1);
 		else
 			echo_extended(args->str, NULL, 1);
 		if (args->next == NULL)

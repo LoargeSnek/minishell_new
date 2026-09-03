@@ -19,19 +19,21 @@ void	reset_free_list(t_data *data)
 	freelist(data);
 }
 
+
+
 static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
 {
-	if (args && c_ft_strcmp(data->str, "export"))
+	if (args && ft_strcmp(data->str, "export") == 0)
 		*status = ft_export(make_args_export(data->next), env);
-	if (c_ft_strcmp(data->str, "env"))
+	if (ft_strcmp(data->str, "env") == 0)
 		*status = ft_env(env, args);
-	if (args && c_ft_strcmp(data->str, "cd"))
+	if (args && ft_strcmp(data->str, "cd") == 0)
 		*status = ft_cd(args, env);
-	if (c_ft_strcmp(data->str, "pwd"))
+	if (ft_strcmp(data->str, "pwd") == 0)
 		*status = ft_pwd(env);
-	if (args && c_ft_strcmp(data->str, "echo"))
+	if (args && ft_strcmp(data->str, "echo") == 0)
 		*status = ft_echo(data);
-	if (args && c_ft_strcmp(data->str, "unset"))
+	if (args && ft_strcmp(data->str, "unset") == 0)
 		*status = ft_unset(env, make_args_export(data->next));
 }
 
@@ -43,12 +45,12 @@ int	builtin(t_bc bc, char **args, int child, int hd)
 
 	status = 0;
 	exitcode = 0;
-	if (args && c_ft_strcmp(bc.data->str, "exit"))
+	if (args && ft_strcmp(bc.data->str, "exit") == 0)
 	{
 		ret = valid_exit(args, -1, &exitcode);
 		if (ret != 1)
 		{
-			freearr(args);
+			free_array(args);
 			reset_free_list(bc.data);
 			if (hd != -1)
 				close(hd);

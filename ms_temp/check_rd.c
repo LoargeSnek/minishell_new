@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parsing.h"
 
 /*static t_data	*check_rd_find_redirect(t_data *r, char m)
 {
@@ -41,7 +40,7 @@ static void	check_rd_outs(t_data *r, int *fd, int *status, int *in_out_flag)
 			*fd = open(r->next->str, O_WRONLY | O_APPEND | O_CREAT, 0777);
 		*in_out_flag = 1;
 	}
-	if (r->type == REDIROUT)
+	if (r->type == RDOUT)
 	{
 		if (r->next->str[0] == '\0')
 			*status = 1;
@@ -56,7 +55,7 @@ static int	check_rd_ifs(t_data *r, int *fd, char m, int *status)
 	int	in_out_flag;
 
 	in_out_flag = -1;
-	if (r->type == REDIRIN && (m == 'b' || m == 'i') && access(r->next->str,
+	if (r->type == RDIN && (m == 'b' || m == 'i') && access(r->next->str,
 			F_OK | R_OK) != -1)
 	{
 		*fd = open(r->next->str, O_RDONLY);
@@ -94,8 +93,8 @@ int	check_rd(t_data *data, char m)
 	status = 0;
 	if (data == NULL || data->type == PIPE)
 		return (0);
-	else if (data->type == APPEND || data->type == REDIRIN
-		|| data->type == REDIROUT)
+	else if (data->type == APPEND || data->type == RDIN
+		|| data->type == RDOUT)
 		in_out_flag = check_rd_ifs(data, &fd, m, &status);
 	if (in_out_flag != -1 && status != 1)
 	{

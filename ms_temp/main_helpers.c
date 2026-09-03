@@ -92,7 +92,7 @@ t_env	*create_env_list(char **envp)
 	{
 		ft_lstadd_back(&first, ft_lstnew(get_envp(envp, i),
 				ft_strdup(envp[i])));
-		if (c_ft_strcmp(ft_lstlast(first)->name, "SHLVL"))
+		if (ft_strcmp(ft_lstlast(first)->name, "SHLVL") == 0)
 			increase_shlvl(ft_lstlast(first));
 		i++;
 	}

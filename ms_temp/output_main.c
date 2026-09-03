@@ -22,7 +22,7 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, int hd)
 	dup2(in_out[0], 0);
 	close(in_out[1]);
 	close(in_out[0]);
-	if (c_ft_strcmp(bc.data->str, "echo"))
+	if (ft_strcmp(bc.data->str, "echo"))
 		del_ignores(&bc.env);
 	return (status);
 }

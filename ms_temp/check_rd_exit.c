@@ -16,13 +16,13 @@ static t_data	*check_rd_find_redirect(t_data *r, char m)
 {
 	while (r != NULL)
 	{
-		if (m == 'b' && (r->type == REDIRIN || r->type == REDIROUT
+		if (m == 'b' && (r->type == RDIN || r->type == RDOUT
 				|| r->type == APPEND || r->type == HEREDOC || r->type == PIPE))
 			break ;
-		if (m == 'i' && (r->type == REDIRIN || r->type == HEREDOC
+		if (m == 'i' && (r->type == RDIN || r->type == HEREDOC
 				|| r->type == PIPE))
 			break ;
-		if (m == 'o' && (r->type == REDIROUT || r->type == APPEND
+		if (m == 'o' && (r->type == RDOUT || r->type == APPEND
 				|| r->type == PIPE))
 			break ;
 		r = r->next;

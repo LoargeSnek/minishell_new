@@ -45,11 +45,11 @@ char	*find_in_env(char *var, int s, int e, char **env)
 	int	i;
 	int	l;
 
-	l = (e - s) + 1;
+	l = (e - s);
 	i = 0;
 	while (env[i] != NULL)
 	{
-		if (ft_strncmp(&var[s], env[i], l) == 0 && env[i][l + 1] == '=')
+		if (ft_strncmp(&var[s + 1], env[i], l) == 0 && env[i][l] == '=')
 			return (make_exp(env[i]));
 		i++;
 	}
@@ -63,7 +63,7 @@ char	*make_parts(char *var, int s, int e, char **env)
 	char	*sh;
 	char	*new;
 
-	fh = malloc(s + 1);
+	fh = make_fh(s, var);
 	sh = malloc(ft_strlen((var - e) + 1));
 	exp = find_in_env(var, s, e, env);
 	new = stitch(fh, exp, sh);

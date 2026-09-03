@@ -33,6 +33,22 @@ int	is_valid_identifier(char *s)
 	return (-1);
 }
 
+int	isenvname(char c, int mode)
+{
+	if (mode == 0)
+	{
+		if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == '_'))
+			return (1);
+	}
+	else if (mode == 1)
+	{
+		if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0'
+					&& c <= '9') || c == '_'))
+			return (1);
+	}
+	return (0);
+}
+
 int	islegalenvname(char *s)
 {
 	int	i;

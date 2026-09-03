@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "minishell.h"
-#include "parsing.h"
 
 static int	final_run_b(t_bc bc, char **args, int hd)
 {
@@ -23,7 +22,7 @@ static int	final_run_b(t_bc bc, char **args, int hd)
 	{
 		status = builtin(bc, args, 1, hd);
 	}
-	freearr(args);
+	free_array(args);
 	return (status);
 }
 
@@ -50,7 +49,7 @@ static int	final_run_c(t_bc bc, char **args, int *fds, int hd)
 		status = WEXITSTATUS(status);
 	else if (WIFSIGNALED(status))
 		status = WTERMSIG(status);
-	freearr(args);
+	free_array(args);
 	return (status);
 }
 
@@ -58,8 +57,7 @@ void	first_check(t_bc bc, t_fr_c fr, int *status, int *first)
 {
 	struct stat	sb;
 
-	if (bc.data->type != FILENAME && bc.data->type != DELIMITER
-		&& prep_redir(bc, status, fr.hd))
+	if (prep_redir(bc, status, fr.hd))
 		*first = 1;
 	else
 	{

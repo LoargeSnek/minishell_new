@@ -60,6 +60,10 @@ void	skip_quotes(char *input, int *i, char q);
 int		is_ws(char c);
 
 //expansion
+char	*expand(char *var, char **env);
+char	*make_fh(int s, char *var);
+char	*make_sh(int e, char *var);
 
+t_data	*make_test_data(char *input, char **env);
 
 #endif
