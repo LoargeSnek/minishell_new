@@ -56,7 +56,7 @@ void	make_pipes_c(t_bc bc, char **args, int *fds, int hd)
 			close(p[0]);
 			close(fds[0]);
 			close(fds[1]);
-			if (hd != -1)
+			if (hd != -1 && hd != -2)
 				close(hd);
 			cmd(bc.data->cmd_path, args, bc.env);
 		}

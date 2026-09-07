@@ -84,7 +84,7 @@ void	single_run_prep(t_bc bc, int hd, int *status, char **args)
 		if (ret != 1)
 		{
 			reset_free_list(bc.data);
-			if (hd != -1)
+			if (hd != -1 && hd != -2)
 				close(hd);
 			actual_exit(bc.env, &exitcode, 0);
 		}

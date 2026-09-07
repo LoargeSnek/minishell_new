@@ -52,7 +52,7 @@ int	builtin(t_bc bc, char **args, int child, int hd)
 		{
 			free_array(args);
 			reset_free_list(bc.data);
-			if (hd != -1)
+			if (hd != -1 && hd != -2)
 				close(hd);
 			actual_exit(bc.env, &exitcode, child);
 		}
