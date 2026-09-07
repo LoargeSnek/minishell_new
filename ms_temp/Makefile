@@ -3,14 +3,14 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+         #
+#    By: anton <anton@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/12 13:53:32 by flaltens          #+#    #+#              #
-#    Updated: 2026/07/24 00:33:53 by fscharf          ###   ########.fr        #
+#    Updated: 2026/09/07 13:10:55 by anton            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-SRCS = main.c builtins.c output_main.c check_rd.c cmd.c final_run.c heredoc.c heredoc_utils.c make_args_env.c output_main_misc_utils.c piping_utils.c single_run.c check_rd_exit.c builtin_utils.c ft_export.c ft_export_no_args.c export_utils.c ft_env.c ft_pwd.c ft_unset.c ft_echo.c ft_cd.c ft_exit.c signal.c main_helpers.c main_helpers_2.c bc_utils.c main_ext.c single_run_utils.c parsing_input_check.c parsing_pipe_check.c parsing_quote_check.c parsing_rd_check.c status_expand.c quote_utils.c expand.c expand_utils.c
+SRCS = main.c builtins.c output_main.c check_rd.c cmd.c final_run.c heredoc.c heredoc_utils.c make_args_env.c output_main_misc_utils.c piping_utils.c single_run.c check_rd_exit.c builtin_utils.c ft_export.c ft_export_no_args.c export_utils.c ft_env.c ft_pwd.c ft_unset.c ft_echo.c ft_cd.c ft_exit.c signal.c main_helpers.c main_helpers_2.c bc_utils.c main_ext.c single_run_utils.c parsing_input_check.c parsing_pipe_check.c parsing_quote_check.c parsing_rd_check.c status_expand.c quote_utils.c expand.c expand_utils.c tokenizer.c tokenizer_utils.c tokenizer_utils_2.c t_data_utils.c path_utils.c
 
 OBJS = $(SRCS:.c=.o)
 

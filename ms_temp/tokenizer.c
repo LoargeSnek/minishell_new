@@ -6,118 +6,93 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 14:17:09 by anton             #+#    #+#             */
-/*   Updated: 2026/09/02 14:00:14 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/07 13:11:10 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include "ms_parsing.h"
+#include "minishell.h"
+#include <unistd.h>
 
-enum e_type builtin_or_pipe(char *str, enum e_type *token_type)
+// Parameters: head is the token-list address, input is the command line,
+// i is the current index, env is the environment, and token_type is updated.
+// Returns: 1 on success, otherwise 0.
+// Used to create and append one operator token.
+static int	add_operator_token(t_data **head, char *input, int *i,
+		char **env, enum e_type *token_type)
 {
+	t_data		*new;
+	char		*str;
+	enum e_type	type;
+	int			len;
 
-}
-
-char *search_in_path(char *str, char **env)
-{
-	char	*path;
-	char	*full_path;
-	int		i;
-	int		path_len;
-	int		str_len;
-
-	i = 0;
-	while (env[i] && ft_strncmp(env[i], "PATH=", 5) != 0)
-		i++;
-	if (!env[i])
-		return (NULL);
-	path = env[i] + 5;
-	str_len = ft_strlen(str);
-	while (*path)
-	{
-		path_len = 0;
-		while (path[path_len] && path[path_len] != ':')
-			path_len++;
-		full_path = malloc(path_len + str_len + 2);
-		if (!full_path)
-			return (NULL);
-		ft_strlcpy(full_path, path, path_len + 1);
-		full_path[path_len] = '/';
-		ft_strlcpy(full_path + path_len + 1, str, str_len + 1);
-		if (access(full_path, X_OK) == 0)
-			return (full_path);
-		free(full_path);
-		path += path_len;
-		if (*path == ':')
-			path++;
-	}
-	return (NULL);
-}
-
-t_data	*t_data_new(char *str, enum e_quotes quotes, enum e_type *token_type, char **env)
-{
-	t_data	*new;
-
-	if (!str)
-		return (NULL);
-	new = (t_data *)malloc(sizeof(t_data));
+	len = operator_len(input + *i);
+	type = operator_type(input + *i);
+	str = ft_substr(input, *i, len);
+	new = t_data_new(str, NOQUOTES, type, env);
 	if (!new)
-		return (NULL);
-	new->quotes = quotes;
-	new->str = str;
-	*token_type = builtin_or_pipe(str, token_type);
+		return (0);
+	t_data_add_back(head, new);
+	*i += len;
+	if (type == PIPE)
+		*token_type = CMD;
+	return (1);
+}
+
+// Parameters: head is the token-list address, input is the command line,
+// i is the current index, env is the environment, and token_type is updated.
+// Returns: 1 on success, otherwise 0.
+// Used to create and append one word, command, or builtin token.
+static int	add_word_token(t_data **head, char *input, int *i,
+		char **env, enum e_type *token_type)
+{
+	t_data			*new;
+	char			*str;
+	enum e_quotes	quotes;
+
+	quotes = NOQUOTES;
+	str = parse_word(input, i, &quotes, env);
+	new = t_data_new(str, quotes, *token_type, env);
+	if (!new)
+		return (0);
+	t_data_add_back(head, new);
 	if (*token_type == CMD)
 	{
-		new->cmd_path = search_in_path(str, env);
-		if (!new->cmd_path)
-			*token_type = ARG;
+		if (is_builtin(str))
+			new->type = BUILTIN;
+		*token_type = ARG;
 	}
-	new->type = *token_type;
-	new->next = new;
-	new->prev = new;
-	return (new);
+	return (1);
 }
 
+// Parameters: input is the command line and env is the environment.
+// Returns: the circular token list, or NULL on failure or NULL input.
+// Used as the main entry point for tokenizing commands and operators.
 t_data	*tokenizer_main(char *input, char **env)
 {
-	int				start;
-	int				len;
-	char			look_for;
 	t_data			*head;
-	enum e_quotes	quotes;
 	enum e_type		token_type;
+	int				i;
 
-	len = 0;
-	look_for = ' ';
-	quotes = NOQUOTES;
+	if (!input)
+		return (NULL);
+	head = NULL;
 	token_type = CMD;
-	while(input[start])
+	i = 0;
+	while (input[i])
 	{
-		if (input[start] == '\'')
+		while (input[i] && is_ws(input[i]))
+			i++;
+		if (!input[i])
+			break ;
+		if (is_operator(input[i]))
 		{
-			look_for = '\'';
-			quotes = SQUOTES;
-			start++;
+			if (!add_operator_token(&head, input, &i, env, &token_type))
+				return (NULL);
 		}
-		else if (input[start] == '\"')
-		{	
-			look_for = '\"';
-			quotes = DQUOTES;
-			start++;
-		}
-		else if (input[start] == ' ')
-		{
-			start++;
-			continue;
-		}
-		while (input[start + len] != look_for && input[start + len])
-			len++;
-		t_data_add_back(&head,
-			t_data_new(ft_substr(input, start, len - 1), quotes, &token_type, env));
-		start = start + len + 1;
-		len = 0;
-		look_for = ' ';
-		quotes = NOQUOTES;
+		else if (!add_word_token(&head, input, &i, env, &token_type))
+			return (NULL);
 	}
-	return(head);
+	return (head);
 }
