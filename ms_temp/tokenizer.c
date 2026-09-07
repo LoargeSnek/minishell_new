@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 14:17:09 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 13:11:10 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/07 13:57:05 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ static int	add_word_token(t_data **head, char *input, int *i,
 }
 
 // Parameters: input is the command line and env is the environment.
-// Returns: the circular token list, or NULL on failure or NULL input.
+// Returns: the doubly linked token list, or NULL on failure or NULL input.
 // Used as the main entry point for tokenizing commands and operators.
 t_data	*tokenizer_main(char *input, char **env)
 {

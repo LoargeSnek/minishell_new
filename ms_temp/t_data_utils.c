@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:58:42 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 13:14:04 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/07 13:56:44 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,23 +15,25 @@
 #include <stdlib.h>
 
 // Parameters: head is the list address and new is the token to append.
-// Used to append a token to the circular doubly linked list.
+// Used to append a token to the doubly linked list.
 void	t_data_add_back(t_data **head, t_data *create)
 {
 	t_data	*last;
 
 	if (!head || !create)
 		return ;
+	create->next = NULL;
 	if (!*head)
 	{
+		create->prev = NULL;
 		*head = create;
 		return ;
 	}
-	last = (*head)->prev;
+	last = *head;
+	while (last->next)
+		last = last->next;
 	last->next = create;
 	create->prev = last;
-	create->next = *head;
-	(*head)->prev = create;
 }
 
 // Parameters: str is token text, quotes is its quote state,
@@ -57,7 +59,7 @@ t_data	*t_data_new(char *str, enum e_quotes quotes,
 	new->cmd_path = NULL;
 	if (token_type == CMD)
 		new->cmd_path = search_in_path(str, env);
-	new->next = new;
-	new->prev = new;
+	new->next = NULL;
+	new->prev = NULL;
 	return (new);
 }
