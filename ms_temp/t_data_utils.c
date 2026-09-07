@@ -58,7 +58,11 @@ t_data	*t_data_new(char *str, enum e_quotes quotes,
 	new->type = token_type;
 	new->cmd_path = NULL;
 	if (token_type == CMD)
+	{
 		new->cmd_path = search_in_path(str, env);
+		if (!new->cmd_path)
+			new->type = ARG;
+	}
 	new->next = NULL;
 	new->prev = NULL;
 	return (new);

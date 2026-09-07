@@ -32,12 +32,6 @@ enum	e_quotes
 	DQUOTES
 };
 
-enum	e_expanded
-{
-	IS,
-	ISNT
-};
-
 typedef struct s_data
 {
 	char			*str;

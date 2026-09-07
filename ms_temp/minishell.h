@@ -51,7 +51,7 @@ typedef struct s_fr_c
 	int		hd;
 }			t_fr_c;
 
-//t_data		*tokenizer_main(char *input, char **env);
+t_data		*tokenizer_main(char *input, char **env);
 char		**make_args_export(t_data *data);
 int			output_main(t_data *data, t_env *env, int heredoc);
 int			builtin(t_bc bc, char **args, int child, int hd);
