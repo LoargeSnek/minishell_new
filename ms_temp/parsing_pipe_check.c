@@ -25,7 +25,10 @@ void	skip_quotes(char *input, int *i, char q)
 	while (input[*i] != '\0')
 	{
 		if (input[*i] == q)
+		{
+			(*i)++;
 			return ;
+		}
 		(*i) += 1;
 	}
 }

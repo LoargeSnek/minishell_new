@@ -17,7 +17,7 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 	t_data	*data;
 	int		heredoc;
 
-	data = make_test_data(input, tenv);
+	data = tokenizer_main(input, tenv);
 	if (data && data->str[0] == '\0' && data->next == NULL
 		&& data->quotes == NOQUOTES)
 	{
