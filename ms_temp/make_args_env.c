@@ -94,7 +94,7 @@ char	**make_args(t_data *data)
 	runner = data;
 	i = 0;
 	l = 0;
-	while (runner != NULL)
+	while (runner != NULL && runner->str[i] != '\0')
 	{
 		if (make_arg(runner, args, &l, &i) == 1)
 			break ;

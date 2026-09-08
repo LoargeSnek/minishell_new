@@ -79,3 +79,9 @@ t_data	*fetch_last_heredoc(t_data *data)
 	}
 	return (NULL);
 }
+
+void	stall_and_open(int *fd, int *i, char **eofs)
+{
+	*fd = open(".heredoc.tmp", O_RDWR | O_CREAT, 0777);
+	*i = stall_heredoc(eofs);
+}

@@ -64,7 +64,7 @@ char	*make_parts(char *var, int s, int e, char **env)
 	char	*new;
 
 	fh = make_fh(s, var);
-	sh = malloc(ft_strlen((var - e) + 1));
+	sh = make_sh(e, var);
 	exp = find_in_env(var, s, e, env);
 	new = stitch(fh, exp, sh);
 	free(var);
@@ -77,6 +77,8 @@ char	*expand(char *var, char **env)
 	int	e;
 
 	s = 0;
+	if (!var)
+		return (NULL);
 	while (var[s] != '\0')
 	{
 		while (var[s] != '\0' && var[s] != '$')

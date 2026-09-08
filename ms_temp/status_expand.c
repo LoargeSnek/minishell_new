@@ -100,5 +100,6 @@ char	*status_expand(char *s, int status)
 		fh = first_half(s, i);
 	sh = sec_half(s, i + 2);
 	new = stitch(fh, num, sh);
+	free(s);
 	return (new);
 }

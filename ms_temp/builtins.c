@@ -33,7 +33,7 @@ static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
 		*status = ft_pwd(env);
 	if (args && ft_strcmp(data->str, "echo") == 0)
 		*status = ft_echo(data);
-	if (args && ft_strcmp(data->str, "unset") == 0)
+	if (args && ft_strcmp(data->str, "unset") == 0 && args[0] != NULL)
 		*status = ft_unset(env, make_args_export(data->next));
 }
 

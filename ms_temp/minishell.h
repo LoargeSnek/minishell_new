@@ -94,6 +94,8 @@ int			initiate_heredoc(t_data *r, t_env *env);
 char		**get_eofs(t_data *data);
 void		free_eofs(char **eofs);
 t_data		*fetch_last_heredoc(t_data *data);
+void		stall_and_open(int *fd, int *i, char **eofs);
+int			stall_heredoc(char **eofs);
 
 // check_rd
 int			check_rd(t_data *data, char m);

@@ -36,7 +36,7 @@ static int	stall_main_loop(char **eofs, int i)
 	return (0);
 }
 
-static int	stall_heredoc(char **eofs)
+int	stall_heredoc(char **eofs)
 {
 	int	i;
 	int	r;
@@ -52,15 +52,13 @@ static int	stall_heredoc(char **eofs)
 	return (i);
 }
 
-static int	heredoc2(int squotes, char *input, char **envp, int fd)
+static int	heredoc2(char *input, int fd)
 {
 	if (g_signal_global_variable == 1)
 	{
 		free(input);
 		return (-1);
 	}
-	if (!squotes)
-		input = expand(input, envp);
 	write(fd, input, ft_strlen(input));
 	write(fd, "\n", 1);
 	free(input);
@@ -76,19 +74,20 @@ static int	heredoc(int squotes, char **eofs, t_env *env)
 	int		fd;
 
 	flag = 1;
-	fd = open(".heredoc.tmp", O_RDWR | O_CREAT, 0777);
-	i = stall_heredoc(eofs);
+	stall_and_open(&fd, &i, eofs);
 	envp = make_env_array(env);
 	while (i != -1)
 	{
 		input = readline("heredoc> ");
+		if (!squotes)
+			input = expand(input, envp);
 		if (!input || ft_strcmp(input, eofs[i]) == 0)
 		{
 			if (input)
 				free(input);
 			return (free_array(envp), fd);
 		}
-		if (heredoc2(squotes, input, envp, fd) == -1)
+		if (heredoc2(input, fd) == -1)
 			break ;
 	}
 	close(fd);

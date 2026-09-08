@@ -48,5 +48,6 @@ int	ft_unset(t_env *env, char **args)
 		main_loop(env, args[i]);
 		i++;
 	}
+	free_array(args);
 	return (0);
 }
