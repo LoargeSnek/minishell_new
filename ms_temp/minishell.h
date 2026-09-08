@@ -119,7 +119,7 @@ char		**make_env_array(t_env *env);
 char		**make_args(t_data *data);
 
 // cmd
-void		cmd(char *cmd, char **args, t_env *env);
+void		cmd(char *cmd, char **args, t_env *env, t_bc bc);
 
 // output_main utils
 void		find_next_cmd(t_data **data);

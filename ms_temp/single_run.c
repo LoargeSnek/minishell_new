@@ -85,7 +85,7 @@ void	single_run_c(t_bc bc, int *std, int *static_var, int hd)
 			closefds(NULL, std[0], std[1]);
 			if (hd != -1 && hd != -2)
 				close(hd);
-			cmd(bc.data->cmd_path, args, bc.env);
+			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, static_var, 0);
 	}

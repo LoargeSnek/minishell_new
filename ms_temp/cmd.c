@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-void	cmd(char *cmd, char **args, t_env *env)
+void	cmd(char *cmd, char **args, t_env *env, t_bc bc)
 {
 	char	**envp;
 
@@ -20,7 +20,21 @@ void	cmd(char *cmd, char **args, t_env *env)
 	if (access(cmd, F_OK | X_OK) == 0)
 	{
 		execve(cmd, args, envp);
+		reset_free_list(bc.data);
+		if (args)
+			free_array(args);
+		if (env)
+			freeenv(&env);
+		if (envp)
+			free_array(envp);
 		exit(127);
 	}
+	reset_free_list(bc.data);
+	if (args)
+		free_array(args);
+	if (env)
+		freeenv(&env);
+	if (envp)
+		free_array(envp);
 	exit(126);
 }

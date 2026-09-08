@@ -41,7 +41,7 @@ static int	final_run_c(t_bc bc, char **args, int *fds, int hd)
 			closefds(NULL, fds[0], fds[1]);
 			if (hd != -1 && hd != -2)
 				close(hd);
-			cmd(bc.data->cmd_path, args, bc.env);
+			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, &status, 0);
 	}
