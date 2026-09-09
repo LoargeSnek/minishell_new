@@ -12,6 +12,15 @@
 
 #include "minishell.h"
 
+static void	free_node(t_env *n)
+{
+	if (n->name)
+		free(n->name);
+	if (n->str)
+		free(n->str);
+	free(n);
+}
+
 static void	main_loop(t_env *env, char *arg)
 {
 	void	*head;
@@ -23,13 +32,9 @@ static void	main_loop(t_env *env, char *arg)
 		if (env->next && ft_strcmp(env->next->name, arg) == 0)
 		{
 			rm = env->next;
-			if (env->next->next != NULL)
-				env->next = env->next->next;
-			rm->next = NULL;
-			if (env->next->next == NULL)
-				env->next = NULL;
+			env->next = env->next->next;
 			env = head;
-			freeenv(&rm);
+			free_node(rm);
 			break ;
 		}
 		env = env->next;

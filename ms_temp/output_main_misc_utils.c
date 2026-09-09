@@ -68,6 +68,8 @@ void	del_ignores(t_env **env)
 	{
 		tmp = *env;
 		*env = (*env)->next;
+		free(tmp->name);
+		free(tmp->str);
 		free(tmp);
 	}
 	if (*env == NULL)
@@ -79,6 +81,8 @@ void	del_ignores(t_env **env)
 		{
 			tmp = r->next;
 			r->next = r->next->next;
+			free(tmp->name);
+			free(tmp->str);
 			free(tmp);
 		}
 		else

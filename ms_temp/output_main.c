@@ -22,7 +22,7 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, int hd)
 	dup2(in_out[0], 0);
 	close(in_out[1]);
 	close(in_out[0]);
-	if (ft_strcmp(bc.data->str, "echo"))
+	if (ft_strcmp(bc.data->str, "echo") == 0)
 		del_ignores(&bc.env);
 	return (status);
 }
@@ -114,7 +114,7 @@ int	output_main(t_data *data, t_env *env, int heredoc)
 	in_out[0] = dup(0);
 	in_out[1] = dup(1);
 	output_main_2(bc, in_out, &status, heredoc);
-	if (heredoc != -1)
+	if (heredoc != -1 && heredoc != -2)
 		close(heredoc);
 	return (status);
 }
