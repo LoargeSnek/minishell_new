@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   status_expand.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 13:36:27 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/26 13:36:29 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/10 15:17:10 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,7 +88,7 @@ char	*status_expand(char *s, int status)
 	while (s[i] != '\0')
 	{
 		if (s[i] == '$' && s[i + 1] == '?' && is_in_squotes(s, i, i + 1) == 0)
-			break;
+			break ;
 		i++;
 	}
 	if (s[i] == '\0')
