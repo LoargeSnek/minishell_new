@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 13:14:09 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/10 10:36:41 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,10 +49,8 @@ char	*parse_quoted_part(char *input, int *i,
 	current = SQUOTES;
 	if (quote == '\"')
 		current = DQUOTES;
-	if (*quotes == NOQUOTES)
+	if (*quotes != SQUOTES)
 		*quotes = current;
-	else if (*quotes != current)
-		*quotes = NOQUOTES;
 	start = *i;
 	while (input[*i] && input[*i] != quote)
 		(*i)++;
