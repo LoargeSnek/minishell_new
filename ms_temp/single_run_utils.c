@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:57:57 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/10 12:46:40 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/10 15:37:06 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,7 @@ void	first_handler(t_data *data, int *first, int *static_var)
 		ft_putstr_fd(": Permission denied\n", 2);
 		*first = 1;
 	}
-	if (stat(data->str, &sb) != -1 && S_ISDIR(sb.st_mode)
-		&& !ft_strcmp(data->str, ".") && !ft_strcmp(data->str,
-			".."))
+	if (stat(data->str, &sb) == 0 && (sb.st_mode & S_IFDIR) != 0)
 	{
 		if (data->type == ARG && *first == 0)
 		{
