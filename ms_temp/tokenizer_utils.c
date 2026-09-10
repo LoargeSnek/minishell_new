@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/10 10:36:41 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/10 12:30:52 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,10 +46,11 @@ char	*parse_quoted_part(char *input, int *i,
 	int				start;
 
 	quote = input[(*i)++];
-	current = SQUOTES;
-	if (quote == '\"')
+	if (quote == '\'')
+		current = SQUOTES;
+	else
 		current = DQUOTES;
-	if (*quotes != SQUOTES)
+	if (current == SQUOTES || *quotes == NOQUOTES)
 		*quotes = current;
 	start = *i;
 	while (input[*i] && input[*i] != quote)
