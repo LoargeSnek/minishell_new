@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_ext.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 13:12:02 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/18 13:12:04 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/10 13:56:29 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void		freelist(t_data *list)
 {
 	t_data	*tmp;
 
-	while (list->prev != NULL)
+	while (list && list->prev != NULL)
 		list = list->prev;
 	while (list != NULL)
 	{
