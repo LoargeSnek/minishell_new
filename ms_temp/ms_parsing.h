@@ -82,6 +82,4 @@ int			is_operator(char c);
 int			operator_len(char *input);
 enum e_type	operator_type(char *input);
 
-t_data		*make_test_data(char *input, char **env);
-
 #endif
