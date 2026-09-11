@@ -14,7 +14,7 @@
 
 int	is_del(char c)
 {
-	if (c == '\0' || c == '\'' || c == '\"' || is_ws(c) == 1 || c == '$')
+	if (c == '\0' || c == '\'' || c == '\"' || is_ws(c) == 1 || c == '$' || c == '/')
 		return (1);
 	return (0);
 }
@@ -85,7 +85,7 @@ char	*expand(char *var, char **env)
 			s++;
 		if (var[s] == '\0')
 			return (var);
-		if (var[s + 1] != '\0')
+		if (var[s + 1] != '\0' && is_ws(var[s + 1]) == 0)
 		{
 			e = s + 1;
 			while (is_del(var[e]) == 0)
