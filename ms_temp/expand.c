@@ -85,11 +85,16 @@ char	*expand(char *var, char **env)
 			s++;
 		if (var[s] == '\0')
 			return (var);
-		e = s + 1;
-		while (is_del(var[e]) == 0)
-			e++;
-		e--;
-		var = make_parts(var, s, e, env);
+		if (var[s + 1] != '\0')
+		{
+			e = s + 1;
+			while (is_del(var[e]) == 0)
+				e++;
+			e--;
+			var = make_parts(var, s, e, env);
+		}
+		else
+			s++;
 	}
 	return (var);
 }
