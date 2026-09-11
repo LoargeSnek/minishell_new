@@ -58,7 +58,7 @@ void	reset_ignore(t_env *env)
 char	*loop_message(void)
 {
 	char	*display;
-	char	buf[1024];
+	char	buf[PATH_MAX];
 	char	*tmp;
 
 	tmp = ft_strjoin("minishell> ", getcwd(buf, 1024));
