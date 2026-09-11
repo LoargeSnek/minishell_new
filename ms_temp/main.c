@@ -34,6 +34,7 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 		{
 			signal(SIGINT, signal_exec_handler);
 			*status = output_main(data, env, heredoc);
+			close_hd(heredoc);
 		}
 	}
 	freelist(data);

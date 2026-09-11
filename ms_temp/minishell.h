@@ -68,6 +68,7 @@ char		*get_value(char *arg);
 void		reset_free_list(t_data *data);
 char		*set_variables(char **argv);
 int			wordcount(const char *s, char c);
+void		close_hd(int heredoc);
 
 //single_run_utils
 void		first_handler(t_data *data, int *first, int *static_var);

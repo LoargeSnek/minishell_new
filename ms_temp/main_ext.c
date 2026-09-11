@@ -58,3 +58,9 @@ int	wordcount(const char *s, char c)
 	}
 	return (n);
 }
+
+void	close_hd(int heredoc)
+{
+	if(heredoc != -2)
+		close(heredoc);
+}
