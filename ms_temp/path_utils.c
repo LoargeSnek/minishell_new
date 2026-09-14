@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   path_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/10 15:19:56 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/14 05:20:52 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,9 +60,10 @@ static char	*get_path(char **env)
 // Used to test every directory in PATH.
 static char	*search_path_entries(char *path, char *name)
 {
-	char	*full_path;
-	int		start;
-	int		end;
+	char		*full_path;
+	int			start;
+	int			end;
+	struct stat	stat_buf;
 
 	start = 0;
 	while (1)
@@ -73,8 +74,9 @@ static char	*search_path_entries(char *path, char *name)
 		full_path = join_path(path + start, end - start, name);
 		if (!full_path)
 			return (NULL);
-		if (access(full_path, X_OK) == 0)
-			return (full_path);
+		if (access(full_path, X_OK) == 0 && stat(full_path, &stat_buf)
+			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
+			return (ft_strdup(full_path));
 		free(full_path);
 		if (!path[end])
 			break ;
