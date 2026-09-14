@@ -37,6 +37,8 @@ static int	add_operator_token(t_data **head, char *input, int *i,
 	*i += len;
 	if (type == PIPE)
 		*token_type = CMD;
+	else
+		*token_type = ARG;
 	return (1);
 }
 
