@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 01:54:37 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 04:55:20 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -204,13 +204,22 @@ static int	merge_plain_parts(char ***fields, int *count, char **parts)
 	return (1);
 }
 
+// Parameters: fields is the field-array address and count stores its length.
+// Returns: 1 on success, otherwise 0 on allocation failure.
+// Used to initialize the field array for one parsed shell word.
 int	parse_words_init(char ***fields, int *count)
 {
 	*fields = malloc(sizeof(char *) * 2);
-	if (!(*fields))
+	if (!*fields)
 		return (0);
-	*fields[0] = ft_strdup("");
-	*fields[1] = NULL;
+	(*fields)[0] = ft_strdup("");
+	if (!(*fields)[0])
+	{
+		free(*fields);
+		*fields = NULL;
+		return (0);
+	}
+	(*fields)[1] = NULL;
 	*count = 1;
 	return (1);
 }
