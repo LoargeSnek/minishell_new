@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/14 01:29:21 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 06:05:53 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,5 +77,10 @@ int			is_builtin(char *str);
 int			is_operator(char c);
 int			operator_len(char *input);
 enum e_type	operator_type(char *input);
+int			count_split_words(char *input);
+void		free_split_words(char **words, int count);
+char		*parse_quoted_part(char *input, int *i,
+				enum e_quotes *quotes, char **env);
+char		**parse_plain_part(char *input, int *i, char **env);
 
 #endif
