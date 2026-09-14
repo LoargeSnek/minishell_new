@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/07 13:58:26 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 01:29:21 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,11 +71,7 @@ t_data		*t_data_new(char *str, enum e_quotes quotes,
 
 //tokenizer utils
 int			is_operator(char c);
-char		*append_part(char *word, char *part);
-char		*parse_quoted_part(char *input, int *i,
-				enum e_quotes *quotes, char **env);
-char		*parse_plain_part(char *input, int *i, char **env);
-char		*parse_word(char *input, int *i, enum e_quotes *quotes,
+char		**parse_words(char *input, int *i, enum e_quotes *quotes,
 				char **env);
 int			is_builtin(char *str);
 int			is_operator(char c);
