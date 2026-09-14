@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 04:55:20 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 05:51:31 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -189,8 +189,10 @@ static int	merge_plain_parts(char ***fields, int *count, char **parts)
 {
 	int	i;
 
-	if (!parts || !parts[0])
+	if (!parts)
 		return (1);
+	else if(!parts[0])
+		return (free(parts), 1);
 	if (!append_to_last(*fields, *count, parts[0]))
 		return (0);
 	i = 1;

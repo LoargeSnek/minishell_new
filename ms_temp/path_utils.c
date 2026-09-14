@@ -6,7 +6,7 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 05:20:52 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 05:42:17 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ static char	*search_path_entries(char *path, char *name)
 			return (NULL);
 		if (access(full_path, X_OK) == 0 && stat(full_path, &stat_buf)
 			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
-			return (ft_strdup(full_path));
+			return (full_path);
 		free(full_path);
 		if (!path[end])
 			break ;
