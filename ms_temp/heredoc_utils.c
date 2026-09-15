@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   heredoc_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 12:57:56 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/24 12:57:58 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/10 13:51:35 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,8 @@ void	free_eofs(char **eofs)
 	int	i;
 
 	i = 0;
+	if (!eofs)
+		return ;
 	while (eofs[i] != NULL)
 	{
 		free(eofs[i]);
@@ -69,7 +71,7 @@ char	**get_eofs(t_data *data)
 
 t_data	*fetch_last_heredoc(t_data *data)
 {
-	while (data->next)
+	while (data && data->next)
 		data = data->next;
 	while (data)
 	{

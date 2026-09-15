@@ -6,18 +6,19 @@
 /*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 12:59:21 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/14 05:42:17 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft/libft.h"
 #include <unistd.h>
 #include <stdlib.h>
+#include <sys/stat.h>
 
 // Parameters: dir is a PATH entry, dir_len its length, and name the command.
 // Returns: a newly allocated path, or NULL on allocation failure.
 // Used to combine one PATH directory with a command name.
-char	*join_path(char *dir, int dir_len, char *name)
+static char	*join_path(char *dir, int dir_len, char *name)
 {
 	char	*path;
 	int		name_len;
@@ -40,7 +41,7 @@ char	*join_path(char *dir, int dir_len, char *name)
 // Parameters: env is the environment array.
 // Returns: the PATH value, or NULL if PATH is absent.
 // Used before searching for a command in PATH.
-char	*get_path(char **env)
+static char	*get_path(char **env)
 {
 	int	i;
 
@@ -57,11 +58,12 @@ char	*get_path(char **env)
 // Parameters: path is PATH's value and name is the command name.
 // Returns: an executable path, or NULL if none is found.
 // Used to test every directory in PATH.
-char	*search_path_entries(char *path, char *name)
+static char	*search_path_entries(char *path, char *name)
 {
-	char	*full_path;
-	int		start;
-	int		end;
+	char		*full_path;
+	int			start;
+	int			end;
+	struct stat	stat_buf;
 
 	start = 0;
 	while (1)
@@ -72,7 +74,8 @@ char	*search_path_entries(char *path, char *name)
 		full_path = join_path(path + start, end - start, name);
 		if (!full_path)
 			return (NULL);
-		if (access(full_path, X_OK) == 0)
+		if (access(full_path, X_OK) == 0 && stat(full_path, &stat_buf)
+			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
 			return (full_path);
 		free(full_path);
 		if (!path[end])
@@ -87,13 +90,15 @@ char	*search_path_entries(char *path, char *name)
 // Used when initializing the cmd_path field of a command token.
 char	*search_in_path(char *str, char **env)
 {
-	char	*path;
+	char		*path;
+	struct stat	stat_buf;
 
 	if (!str || !env)
 		return (NULL);
 	if (ft_strchr(str, '/'))
 	{
-		if (access(str, X_OK) == 0)
+		if (access(str, X_OK) == 0 && stat(str, &stat_buf)
+			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
 			return (ft_strdup(str));
 		return (NULL);
 	}

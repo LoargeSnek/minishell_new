@@ -89,7 +89,7 @@ int	valid_exit(char **args, int status, int *exitcode)
 		*exitcode = *exitcode % 256;
 	if (!args)
 		return (0);
-	if (args[0] && is_valid(args[0]) == 0)
+	if ((args[0] && is_valid(args[0]) == 0) || !args[0])
 	{
 		ft_putstr_fd("minishell: exit: ", 2);
 		ft_putstr_fd(args[0], 2);

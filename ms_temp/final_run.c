@@ -57,7 +57,7 @@ void	first_check(t_bc bc, t_fr_c fr, int *status, int *first)
 {
 	struct stat	sb;
 
-	if (prep_redir(bc, status, fr.hd))
+	if (prep_redir(bc, status, fr.hd) == 1)
 		*first = 1;
 	else
 	{
@@ -79,6 +79,7 @@ void	first_check(t_bc bc, t_fr_c fr, int *status, int *first)
 			*status = 127;
 		}
 	}
+	*first = 1;
 }
 
 int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)

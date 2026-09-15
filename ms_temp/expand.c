@@ -3,20 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 12:47:00 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/31 12:47:03 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/14 00:40:16 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "minishell.h"
 
-int	is_del(char c)
+static int	is_var_char(char c)
 {
-	if (c == '\0' || c == '\'' || c == '\"' || is_ws(c) == 1 || c == '$')
-		return (1);
-	return (0);
+	return (ft_isalnum(c) || c == '_');
 }
 
 char	*make_exp(char *env)
@@ -77,19 +75,22 @@ char	*expand(char *var, char **env)
 	int	e;
 
 	s = 0;
-	if (!var)
-		return (NULL);
 	while (var[s] != '\0')
 	{
 		while (var[s] != '\0' && var[s] != '$')
 			s++;
 		if (var[s] == '\0')
 			return (var);
-		e = s + 1;
-		while (is_del(var[e]) == 0)
-			e++;
-		e--;
-		var = make_parts(var, s, e, env);
+		if (is_var_char(var[s + 1]))
+		{
+			e = s + 1;
+			while (is_var_char(var[e]))
+				e++;
+			e--;
+			var = make_parts(var, s, e, env);
+		}
+		else
+			s++;
 	}
 	return (var);
 }

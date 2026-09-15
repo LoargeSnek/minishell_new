@@ -3,13 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_rd_check.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 13:22:20 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/25 13:22:23 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/14 06:14:17 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "minishell.h"
 
 int	is_rd(char c)
@@ -34,11 +35,8 @@ int	c_unexpected(char *s, int i)
 	ft_putstr_fd("minishell: syntax error near unexpected token `", 2);
 	write(2, &s[i], 1);
 	if (s[i] == s[i + 1])
-	{
 		write(2, &s[i + 1], 1);
-		if (s[i + 1] != '\0' && s[i] == s[i + 2])
-			write(2, &s[i + 2], 1);
-	}
+	ft_putstr_fd("\'\n", 2);
 	return (1);
 }
 
@@ -56,7 +54,8 @@ int	rd_check_2(char *s, int i)
 			i++;
 		if (s[i] == '\0')
 		{
-			ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n", 2);
+			ft_putstr_fd("minishell: syntax error near unexpected token "
+				"`newline'\n", 2);
 			return (1);
 		}
 		if (s[i] == '|' || is_rd(s[i]) == 1)
@@ -83,7 +82,8 @@ int	rd_check(char *s)
 			i++;
 		if (s[i] == '\0')
 		{
-			ft_putstr_fd("minishell: syntax error near unexpected token `newline'\n", 2);
+			ft_putstr_fd("minishell: syntax error near unexpected token "
+				"`newline'\n", 2);
 			return (1);
 		}
 		if (s[i] == '|' || is_rd(s[i]) == 1)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   builtins.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 14:15:42 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/28 17:33:35 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/14 06:10:05 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,6 @@ void	reset_free_list(t_data *data)
 		data = data->prev;
 	freelist(data);
 }
-
-
 
 static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_pipe_check.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 13:22:09 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/25 13:22:14 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/14 06:13:02 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int	pipe_check_2(char *input, int *i)
 		while (input[*i] != '\0' && input[*i] != '|')
 		{
 			if ((input[*i] > 32 && input[*i] < 124) || (input[*i] > 124
-				&& input[*i] < 127))
+					&& input[*i] < 127))
 				return (0);
 			*i += 1;
 		}

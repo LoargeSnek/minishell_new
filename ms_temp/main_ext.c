@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_ext.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 13:12:02 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/18 13:12:04 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/14 06:13:16 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,11 +18,11 @@ char	*set_variables(char **argv)
 	return (NULL);
 }
 
-void		freelist(t_data *list)
+void	freelist(t_data *list)
 {
 	t_data	*tmp;
 
-	while (list->prev != NULL)
+	while (list && list->prev != NULL)
 		list = list->prev;
 	while (list != NULL)
 	{
@@ -57,4 +57,10 @@ int	wordcount(const char *s, char c)
 			i++;
 	}
 	return (n);
+}
+
+void	close_hd(int heredoc)
+{
+	if (heredoc != -2)
+		close(heredoc);
 }

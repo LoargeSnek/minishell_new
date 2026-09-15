@@ -94,6 +94,7 @@ static int	heredoc(int squotes, char **eofs, t_env *env)
 	return (free_array(envp), 0);
 }
 
+//initiate heredoc
 int	initiate_heredoc(t_data *data, t_env *env)
 {
 	char	**eofs;
@@ -113,7 +114,7 @@ int	initiate_heredoc(t_data *data, t_env *env)
 		return (-1);
 	}
 	close(fd);
-	open(".heredoc.tmp", O_RDONLY);
+	fd = open(".heredoc.tmp", O_RDONLY);
 	unlink(".heredoc.tmp");
 	free_eofs(eofs);
 	return (fd);
