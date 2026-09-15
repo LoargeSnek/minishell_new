@@ -35,7 +35,7 @@ int	prep_redir2(t_bc bc, int *static_var)
 	return (0);
 }
 
-int	prep_redir(t_bc bc, int *static_var, int hd)
+int	prep_redir(t_bc bc, int *static_var, t_hd *hd)
 {
 	while (bc.data->prev != NULL && bc.data->prev->type != PIPE)
 		bc.data = bc.data->prev;
@@ -43,7 +43,7 @@ int	prep_redir(t_bc bc, int *static_var, int hd)
 	{
 		if (bc.data->type == HEREDOC)
 		{
-			dup2(hd, 0);
+			dup2(last_del(hd)->fd, 0);
 			break ;
 		}
 		if (!bc.data->next || bc.data->next->type == PIPE)
@@ -58,7 +58,7 @@ int	prep_redir(t_bc bc, int *static_var, int hd)
 	return (0);
 }
 
-void	single_run_b(t_bc bc, int *std, int *static_var, int hd)
+void	single_run_b(t_bc bc, int *std, int *static_var, t_hd *hd)
 {
 	char	**args;
 
@@ -71,7 +71,7 @@ void	single_run_b(t_bc bc, int *std, int *static_var, int hd)
 	free_array(args);
 }
 
-void	single_run_c(t_bc bc, int *std, int *static_var, int hd)
+void	single_run_c(t_bc bc, int *std, int *static_var, t_hd *hd)
 {
 	pid_t	goo;
 	char	**args;
@@ -83,8 +83,7 @@ void	single_run_c(t_bc bc, int *std, int *static_var, int hd)
 		if (goo == 0)
 		{
 			closefds(NULL, std[0], std[1]);
-			if (hd != -1 && hd != -2)
-				close(hd);
+			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, static_var, 0);
@@ -99,7 +98,7 @@ void	single_run_c(t_bc bc, int *std, int *static_var, int hd)
 	free_array(args);
 }
 
-void	single_run(t_data *data, t_env *env, int *static_var, int hd)
+void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
 {
 	int			std[2];
 	int			first;

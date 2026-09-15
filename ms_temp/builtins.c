@@ -16,7 +16,7 @@ void	reset_free_list(t_data *data)
 {
 	while (data->prev != NULL)
 		data = data->prev;
-	freelist(data);
+	freelist(&data);
 }
 
 static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
@@ -35,7 +35,7 @@ static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
 		*status = ft_unset(env, make_args_export(data->next));
 }
 
-int	builtin(t_bc bc, char **args, int child, int hd)
+int	builtin(t_bc bc, char **args, int child, t_hd *hd)
 {
 	int	status;
 	int	exitcode;
@@ -50,8 +50,7 @@ int	builtin(t_bc bc, char **args, int child, int hd)
 		{
 			free_array(args);
 			reset_free_list(bc.data);
-			if (hd != -1 && hd != -2)
-				close(hd);
+			close_and_destroy(&hd);
 			actual_exit(bc.env, &exitcode, child);
 		}
 		else

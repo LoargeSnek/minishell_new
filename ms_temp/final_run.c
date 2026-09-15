@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static int	final_run_b(t_bc bc, char **args, int hd)
+static int	final_run_b(t_bc bc, char **args, t_hd *hd)
 {
 	int	status;
 
@@ -26,7 +26,7 @@ static int	final_run_b(t_bc bc, char **args, int hd)
 	return (status);
 }
 
-static int	final_run_c(t_bc bc, char **args, int *fds, int hd)
+static int	final_run_c(t_bc bc, char **args, int *fds, t_hd *hd)
 {
 	pid_t	goo;
 	int		status;
@@ -39,8 +39,7 @@ static int	final_run_c(t_bc bc, char **args, int *fds, int hd)
 		if (goo == 0)
 		{
 			closefds(NULL, fds[0], fds[1]);
-			if (hd != -1 && hd != -2)
-				close(hd);
+			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, &status, 0);
@@ -99,7 +98,7 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)
 	return (0);
 }
 
-int	final_run(t_bc bc, char **args, int *fds, int hd)
+int	final_run(t_bc bc, char **args, int *fds, t_hd *hd)
 {
 	int			status;
 	int			first;

@@ -38,7 +38,7 @@ void	closefds(int p[2], int in, int out)
 		close(in);
 }
 
-int	is_command(t_bc bc, int *in_out, int hd, char **args)
+int	is_command(t_bc bc, int *in_out, t_hd *hd, char **args)
 {
 	if (bc.data->type == BUILTIN)
 	{

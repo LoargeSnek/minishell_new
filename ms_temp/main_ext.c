@@ -18,22 +18,23 @@ char	*set_variables(char **argv)
 	return (NULL);
 }
 
-void	freelist(t_data *list)
+void	freelist(t_data **list)
 {
 	t_data	*tmp;
 
-	while (list && list->prev != NULL)
-		list = list->prev;
-	while (list != NULL)
+	while (*list && (*list)->prev != NULL)
+		*list = (*list)->prev;
+	while (*list != NULL)
 	{
-		if (list->str)
-			free(list->str);
-		if (list->cmd_path)
-			free(list->cmd_path);
-		tmp = list;
-		list = list->next;
+		if ((*list)->str)
+			free((*list)->str);
+		if ((*list)->cmd_path)
+			free((*list)->cmd_path);
+		tmp = (*list);
+		(*list) = (*list)->next;
 		free(tmp);
 	}
+	*list = NULL;
 }
 
 int	wordcount(const char *s, char c)
@@ -59,8 +60,7 @@ int	wordcount(const char *s, char c)
 	return (n);
 }
 
-void	close_hd(int heredoc)
+void	close_hd(t_hd *heredoc)
 {
-	if (heredoc != -2)
-		close(heredoc);
+	close_and_destroy(&heredoc);
 }
