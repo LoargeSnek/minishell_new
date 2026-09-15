@@ -17,6 +17,8 @@ void	free_eofs(char **eofs)
 	int	i;
 
 	i = 0;
+	if (!eofs)
+		return ;
 	while (eofs[i] != NULL)
 	{
 		free(eofs[i]);

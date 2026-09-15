@@ -113,7 +113,7 @@ int	initiate_heredoc(t_data *data, t_env *env)
 		return (-1);
 	}
 	close(fd);
-	open(".heredoc.tmp", O_RDONLY);
+	fd = open(".heredoc.tmp", O_RDONLY);
 	unlink(".heredoc.tmp");
 	free_eofs(eofs);
 	return (fd);
