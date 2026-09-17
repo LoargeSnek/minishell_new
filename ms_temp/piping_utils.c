@@ -23,7 +23,7 @@ int	find_pipe(t_data *data)
 	return (0);
 }
 
-void	make_pipes_b(t_bc bc, char **args, int hd)
+void	make_pipes_b(t_bc bc, char **args, t_hd *hd)
 {
 	int	p[2];
 	int	status;
@@ -38,7 +38,7 @@ void	make_pipes_b(t_bc bc, char **args, int hd)
 	close(p[0]);
 }
 
-void	make_pipes_c(t_bc bc, char **args, int *fds, int hd)
+void	make_pipes_c(t_bc bc, char **args, int *fds, t_hd *hd)
 {
 	pid_t	goo;
 	int		p[2];
@@ -56,8 +56,7 @@ void	make_pipes_c(t_bc bc, char **args, int *fds, int hd)
 			close(p[0]);
 			close(fds[0]);
 			close(fds[1]);
-			if (hd != -1 && hd != -2)
-				close(hd);
+			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 	}

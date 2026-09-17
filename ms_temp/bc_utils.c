@@ -21,7 +21,7 @@ t_bc	make_bc(t_data *data, t_env *env)
 	return (bc);
 }
 
-t_fr_c	make_fr(char **args, int *fds, int hd)
+t_fr_c	make_fr(char **args, int *fds, t_hd *hd)
 {
 	t_fr_c	fr;
 

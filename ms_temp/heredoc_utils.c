@@ -12,61 +12,39 @@
 
 #include "minishell.h"
 
-void	free_eofs(char **eofs)
+void	close_fds(t_hd *hds)
 {
-	int	i;
-
-	i = 0;
-	if (!eofs)
-		return ;
-	while (eofs[i] != NULL)
+	while (hds != NULL)
 	{
-		free(eofs[i]);
-		i++;
+		if (hds->fd != -1 && hds->fd != -2)
+			close(hds->fd);
+		hds = hds->next;
 	}
-	free(eofs);
 }
 
-static int	count_eofs(t_data *data)
+void	destroy_hds(t_hd **hds)
 {
-	int	words;
+	t_hd	*tmp;
+	while (*hds != NULL)
+	{
+		free((*hds)->name);
+		close((*hds)->fd);
+		free((*hds)->eof);
+		tmp = *hds;
+		*hds = (*hds)->next;
+		free(tmp);
+	}
+}
 
-	words = 0;
-	while (data)
+t_data	*get_next_del(t_data *data)
+{
+	while (data != NULL)
 	{
 		if (data->type == HEREDOC)
-			words++;
+			return (data->next);
 		data = data->next;
 	}
-	return (words);
-}
-
-char	**get_eofs(t_data *data)
-{
-	char	**eofs;
-	t_data	*runner;
-	int		i;
-	int		words;
-
-	words = count_eofs(data->next);
-	eofs = (char **)malloc((words + 1) * sizeof(char *));
-	if (!eofs)
-		return (NULL);
-	runner = data;
-	i = 0;
-	while (runner)
-	{
-		if (runner->type == HEREDOC && runner->next)
-		{
-			eofs[i] = ft_strdup(runner->next->str);
-			if (!eofs[i])
-				return (free_array(eofs), NULL);
-			i++;
-		}
-		runner = runner->next;
-	}
-	eofs[i] = NULL;
-	return (eofs);
+	return (NULL);
 }
 
 t_data	*fetch_last_heredoc(t_data *data)
@@ -82,8 +60,8 @@ t_data	*fetch_last_heredoc(t_data *data)
 	return (NULL);
 }
 
-void	stall_and_open(int *fd, int *i, char **eofs)
+int	stall_and_open(t_hd **hds, int squotes, t_data *data, char **envp)
 {
-	*fd = open(".heredoc.tmp", O_RDWR | O_CREAT, 0777);
-	*i = stall_heredoc(eofs);
+	*hds = create_heredocs(data, squotes, envp);
+	return (stall_heredoc(*hds, squotes, envp));
 }

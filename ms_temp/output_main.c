@@ -12,11 +12,10 @@
 
 #include "minishell.h"
 
-static int	output_main_3(t_bc bc, char **args, int *in_out, int hd)
+static int	output_main_3(t_bc bc, char **args, int *in_out, t_hd *hd)
 {
 	int	status;
 
-	dup2(in_out[1], 1);
 	status = final_run(bc, args, in_out, hd);
 	dup2(in_out[1], 1);
 	dup2(in_out[0], 0);
@@ -27,7 +26,7 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, int hd)
 	return (status);
 }
 
-static int	main_loop_chunk(t_data *data, t_env *env, int *in_out, int hd)
+static int	main_loop_chunk(t_data *data, t_env *env, int *in_out, t_hd *hd)
 {
 	char	**args;
 	int		status;
@@ -53,7 +52,7 @@ static int	main_loop_chunk(t_data *data, t_env *env, int *in_out, int hd)
 	return (status);
 }
 
-static void	output_main_2(t_bc bc, int *in_out, int *status, int hd)
+static void	output_main_2(t_bc bc, int *in_out, int *status, t_hd *hd)
 {
 	char	**args;
 
@@ -67,7 +66,7 @@ static void	output_main_2(t_bc bc, int *in_out, int *status, int hd)
 	*status = output_main_3(bc, args, in_out, hd);
 }
 
-void	single_run_prep(t_bc bc, int hd, int *status, char **args)
+void	single_run_prep(t_bc bc, t_hd *hd, int *status, char **args)
 {
 	int		ret;
 	int		exitcode;
@@ -84,8 +83,7 @@ void	single_run_prep(t_bc bc, int hd, int *status, char **args)
 		if (ret != 1)
 		{
 			reset_free_list(bc.data);
-			if (hd != -1 && hd != -2)
-				close(hd);
+			close_and_destroy(&hd);
 			actual_exit(bc.env, &exitcode, 0);
 		}
 		else
@@ -95,7 +93,7 @@ void	single_run_prep(t_bc bc, int hd, int *status, char **args)
 		single_run(bc.data, bc.env, status, hd);
 }
 
-int	output_main(t_data *data, t_env *env, int heredoc)
+int	output_main(t_data *data, t_env *env, t_hd *heredoc)
 {
 	char		**args;
 	static int	status = 0;
@@ -114,7 +112,5 @@ int	output_main(t_data *data, t_env *env, int heredoc)
 	in_out[0] = dup(0);
 	in_out[1] = dup(1);
 	output_main_2(bc, in_out, &status, heredoc);
-	if (heredoc != -1 && heredoc != -2)
-		close(heredoc);
 	return (status);
 }

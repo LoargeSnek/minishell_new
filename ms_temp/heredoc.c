@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static int	stall_main_loop(char **eofs, int i)
+static int	stall_main_loop(t_hd *hds, int squotes, char **envp)
 {
 	char	*input;
 
@@ -21,7 +21,9 @@ static int	stall_main_loop(char **eofs, int i)
 		input = readline("heredoc> ");
 		if (!input)
 			return (-1);
-		if (ft_strcmp(input, eofs[i]) == 0)
+		if (!squotes)
+			input = expand(input, envp);
+		if (ft_strcmp(input, hds->eof) == 0)
 		{
 			free(input);
 			break ;
@@ -31,91 +33,82 @@ static int	stall_main_loop(char **eofs, int i)
 			free(input);
 			return (-1);
 		}
+		write(hds->fd, input, ft_strlen(input));
+		write(hds->fd, "\n", 1);
 		free(input);
 	}
 	return (0);
 }
 
-int	stall_heredoc(char **eofs)
+int	stall_heredoc(t_hd *hds, int squotes, char **envp)
 {
-	int	i;
 	int	r;
 
-	i = 0;
-	while (eofs[i + 1] != NULL)
+	while (hds->next != NULL)
 	{
-		r = stall_main_loop(eofs, i);
+		r = stall_main_loop(hds, squotes, envp);
 		if (r == -1)
 			return (-1);
-		i++;
+		hds = hds->next;
 	}
-	return (i);
+	return (0);
 }
 
-static int	heredoc2(char *input, int fd)
+static int	heredoc2(char *input, t_hd *hd)
 {
 	if (g_signal_global_variable == 1)
 	{
 		free(input);
 		return (-1);
 	}
-	write(fd, input, ft_strlen(input));
-	write(fd, "\n", 1);
+	write(hd->fd, input, ft_strlen(input));
+	write(hd->fd, "\n", 1);
 	free(input);
 	return (0);
 }
 
-static int	heredoc(int squotes, char **eofs, t_env *env)
+static t_hd	*heredoc(int squotes, t_env *env, t_data *data)
 {
 	char	*input;
 	char	**envp;
-	int		flag;
+	t_hd	*hds;
 	int		i;
-	int		fd;
 
-	flag = 1;
-	stall_and_open(&fd, &i, eofs);
+	hds = NULL;
 	envp = make_env_array(env);
+	i = stall_and_open(&hds, squotes, data, envp);
 	while (i != -1)
 	{
 		input = readline("heredoc> ");
 		if (!squotes)
 			input = expand(input, envp);
-		if (!input || ft_strcmp(input, eofs[i]) == 0)
+		if (!input || ft_strcmp(input, last_del(hds)->eof) == 0)
 		{
 			if (input)
 				free(input);
-			return (free_array(envp), fd);
+			return (free_array(envp), hds);
 		}
-		if (heredoc2(input, fd) == -1)
+		if (heredoc2(input, last_del(hds)) == -1)
 			break ;
 	}
-	close(fd);
-	return (free_array(envp), 0);
+	destroy_hds(&hds);
+	return (free_array(envp), NULL);
 }
 
-//initiate heredoc
-int	initiate_heredoc(t_data *data, t_env *env)
+t_hd	*initiate_heredoc(t_data *data, t_env *env)
 {
-	char	**eofs;
-	int		fd;
+	t_hd	*hds;
 	t_data	*r;
 
 	r = fetch_last_heredoc(data);
 	if (r == NULL)
-		return (-2);
-	eofs = get_eofs(data);
-	fd = heredoc((r->next->quotes == SQUOTES || r->next->quotes == DQUOTES),
-			eofs, env);
-	if (fd == 0)
-	{
-		free_eofs(eofs);
-		unlink(".heredoc.tmp");
-		return (-1);
-	}
-	close(fd);
-	fd = open(".heredoc.tmp", O_RDONLY);
-	unlink(".heredoc.tmp");
-	free_eofs(eofs);
-	return (fd);
+		return (create_empty_hd());
+	hds = heredoc((r->next->quotes == SQUOTES || r->next->quotes == DQUOTES),
+			env, data);
+	if (hds == NULL)
+		return (NULL);
+	close_fds(hds);
+	open_hds(hds);
+	free_hds_args(hds);
+	return (hds);
 }

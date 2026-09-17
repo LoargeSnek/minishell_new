@@ -12,14 +12,14 @@
 
 #include "minishell.h"
 
-void	cmd(char *cmd, char **args, t_env *env, t_bc bc)
+void	cmd(char *cmdl, char **args, t_env *env, t_bc bc)
 {
 	char	**envp;
 
 	envp = make_env_array(env);
-	if (access(cmd, F_OK | X_OK) == 0)
+	if (access(cmdl, F_OK | X_OK) == 0)
 	{
-		execve(cmd, args, envp);
+		execve(cmdl, args, envp);
 		reset_free_list(bc.data);
 		if (args)
 			free_array(args);

@@ -15,7 +15,7 @@
 static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 {
 	t_data	*data;
-	int		heredoc;
+	t_hd	*heredoc;
 
 	data = tokenizer_main(input, tenv);
 	if (data && data->str[0] == '\0' && data->next == NULL
@@ -30,14 +30,14 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 		free_array(tenv);
 		free(input);
 		heredoc = initiate_heredoc(data, env);
-		if (heredoc != -1)
+		if (heredoc != NULL)
 		{
 			signal(SIGINT, signal_exec_handler);
 			*status = output_main(data, env, heredoc);
-			close_hd(heredoc);
+			close_and_destroy(&heredoc);
 		}
 	}
-	freelist(data);
+	freelist(&data);
 	reset_ignore(env);
 }
 
