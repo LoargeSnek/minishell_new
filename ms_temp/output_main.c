@@ -16,7 +16,6 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, t_hd *hd)
 {
 	int	status;
 
-	dup2(in_out[1], 1);
 	status = final_run(bc, args, in_out, hd);
 	dup2(in_out[1], 1);
 	dup2(in_out[0], 0);
@@ -113,6 +112,5 @@ int	output_main(t_data *data, t_env *env, t_hd *heredoc)
 	in_out[0] = dup(0);
 	in_out[1] = dup(1);
 	output_main_2(bc, in_out, &status, heredoc);
-	close_and_destroy(&heredoc);
 	return (status);
 }

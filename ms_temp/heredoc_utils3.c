@@ -51,6 +51,7 @@ void	free_hds_args(t_hd *hds)
 void	close_and_destroy(t_hd **hd)
 {
 	t_hd	*tmp;
+
 	while (*hd != NULL)
 	{
 		if ((*hd)->fd != -1)
