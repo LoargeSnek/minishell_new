@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils_3.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 06:01:06 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 06:09:49 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 15:57:32 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,21 +23,26 @@ void	split_unquoted_init(int *word_count, char *input,
 	*start = 0;
 }
 
-// Parameters: input is expanded unquoted text.
-// Returns: a NULL-terminated array of split words, or NULL on failure.
-// Used to perform unquoted expansion word splitting on whitespace.
-static char	**split_unquoted(char *input)
+static t_split_result	*split_unquoted(char *input)
 {
-	char	**words;
-	int		count;
-	int		start;
-	int		end;
-	int		word_count;
+	t_split_result	*result;
+	int				word_count;
+	int				count;
+	int				start;
+	int				end;
 
-	split_unquoted_init(&word_count, input, &start, &count);
-	words = malloc(sizeof(char *) * (word_count + 1));
-	if (!words)
+	result = malloc(sizeof(t_split_result));
+	if (!result)
 		return (free(input), NULL);
+	result->leading_ws = (input[0] && is_ws(input[0]));
+	result->trailing_ws = (ft_strlen(input) > 0
+			&& is_ws(input[ft_strlen(input) - 1]));
+	word_count = count_split_words(input);
+	result->parts = malloc(sizeof(char *) * (word_count + 1));
+	if (!result->parts)
+		return (free(result), free(input), NULL);
+	count = 0;
+	start = 0;
 	while (input[start] && count < word_count)
 	{
 		while (input[start] && is_ws(input[start]))
@@ -45,21 +50,21 @@ static char	**split_unquoted(char *input)
 		end = start;
 		while (input[end] && !is_ws(input[end]))
 			end++;
-		words[count] = ft_substr(input, start, end - start);
-		if (!words[count])
-			return (free_split_words(words, count), free(input), NULL);
+		result->parts[count] = ft_substr(input, start, end - start);
+		if (!result->parts[count])
+		{
+			free_split_words(result->parts, count);
+			return (free(result), free(input), NULL);
+		}
 		count++;
 		start = end;
 	}
-	words[count] = NULL;
-	return (free(input), words);
+	result->parts[count] = NULL;
+	free(input);
+	return (result);
 }
 
-// Parameters: input is the command line, i is the current index,
-// and env is used for expansion.
-// Returns: the parsed unquoted section, or NULL on allocation failure.
-// Used to read ordinary text until a quote, operator, or whitespace.
-char	**parse_plain_part(char *input, int *i, char **env)
+t_split_result	*parse_plain_part(char *input, int *i, char **env)
 {
 	char	*part;
 	int		start;

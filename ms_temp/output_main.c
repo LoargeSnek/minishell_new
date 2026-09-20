@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   output_main.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 14:20:59 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/30 18:18:18 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/20 16:05:40 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, t_hd *hd)
 	dup2(in_out[0], 0);
 	close(in_out[1]);
 	close(in_out[0]);
-	if (ft_strcmp(bc.data->str, "echo") == 0)
+	if (bc.data && ft_strcmp(bc.data->str, "echo") == 0)
 		del_ignores(&bc.env);
 	return (status);
 }

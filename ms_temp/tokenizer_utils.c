@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 06:12:53 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 15:56:49 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,25 +61,51 @@ static int	add_field(char ***fields, int *count, char *part)
 // and parts contains the fields produced by an unquoted expansion.
 // Returns: 1 on success, otherwise 0 on allocation failure.
 // Used to merge split unquoted fields with the current complete word.
-static int	merge_plain_parts(char ***fields, int *count, char **parts)
+static int	merge_plain_parts(char ***fields, int *count,
+		t_split_result *result)
 {
-	int	i;
+	char	**parts;
+	int		i;
 
-	if (!parts)
+	if (!result)
 		return (1);
-	else if (!parts[0])
-		return (free(parts), 1);
-	if (!append_to_last(*fields, *count, parts[0]))
-		return (0);
-	i = 1;
-	while (parts[i])
+	parts = result->parts;
+	if (result->leading_ws && (*fields)[*count - 1][0] != '\0')
 	{
-		if (!add_field(fields, count, parts[i]))
+		if (!add_field(fields, count, ft_strdup("")))
 			return (0);
-		i++;
+	}
+	if (parts && parts[0])
+	{
+		if (!append_to_last(*fields, *count, parts[0]))
+			return (0);
+		i = 1;
+		while (parts[i])
+		{
+			if (!add_field(fields, count, parts[i]))
+				return (0);
+			i++;
+		}
+	}
+	if (result->trailing_ws
+		&& (*fields)[*count - 1][0] != '\0')
+	{
+		if (!add_field(fields, count, ft_strdup("")))
+			return (0);
 	}
 	free(parts);
+	free(result);
 	return (1);
+}
+
+static void	remove_split_empty_tail(char **fields, int *count)
+{
+	if (*count > 0 && fields[*count - 1][0] == '\0')
+	{
+		free(fields[*count - 1]);
+		fields[*count - 1] = NULL;
+		(*count)--;
+	}
 }
 
 // Parameters: fields is the field-array address and count stores its length.
@@ -102,20 +128,31 @@ int	parse_words_init(char ***fields, int *count)
 	return (1);
 }
 
-// Parameters: input is the command line, i is the current index,
-// quotes stores the quote state, and env is used for expansion.
-// Returns: an array of complete fields, or NULL on allocation failure.
-// Used to parse one shell word and preserve field splitting and concatenation.
+static void	remove_empty_unquoted_word(char **fields, int *count,
+		int saw_quoted)
+{
+	if (!saw_quoted && *count == 1 && fields[0][0] == '\0')
+	{
+		free(fields[0]);
+		fields[0] = NULL;
+		*count = 0;
+	}
+}
+
 char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 		char **env)
 {
-	char	**fields;
-	char	**parts;
-	char	*part;
-	int		count;
+	char			**fields;
+	t_split_result	*result;
+	char			*part;
+	int				count;
+	int				split_tail;
+	int				saw_quoted;
 
 	if (!parse_words_init(&fields, &count))
 		return (NULL);
+	split_tail = 0;
+	saw_quoted = 0;
 	while (input[*i] && !is_ws(input[*i]) && !is_operator(input[*i]))
 	{
 		if (input[*i] == '\'' || input[*i] == '\"')
@@ -123,13 +160,21 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 			part = parse_quoted_part(input, i, quotes, env);
 			if (!part || !append_to_last(fields, count, part))
 				return (NULL);
+			saw_quoted = 1;
+			split_tail = 0;
 		}
 		else
 		{
-			parts = parse_plain_part(input, i, env);
-			if (!merge_plain_parts(&fields, &count, parts))
+			result = parse_plain_part(input, i, env);
+			if (!result)
+				return (NULL);
+			split_tail = result->trailing_ws;
+			if (!merge_plain_parts(&fields, &count, result))
 				return (NULL);
 		}
 	}
+	if (split_tail)
+		remove_split_empty_tail(fields, &count);
+	remove_empty_unquoted_word(fields, &count, saw_quoted);
 	return (fields);
 }
