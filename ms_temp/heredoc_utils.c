@@ -25,6 +25,7 @@ void	close_fds(t_hd *hds)
 void	destroy_hds(t_hd **hds)
 {
 	t_hd	*tmp;
+
 	while (*hds != NULL)
 	{
 		free((*hds)->name);

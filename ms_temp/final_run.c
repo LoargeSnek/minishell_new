@@ -38,8 +38,8 @@ static int	final_run_c(t_bc bc, char **args, int *fds, t_hd *hd)
 		goo = fork();
 		if (goo == 0)
 		{
-			//closefds(NULL, fds[0], fds[1]);
-			//close_and_destroy(&hd);
+			closefds(NULL, fds[0], fds[1]);
+			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, &status, 0);

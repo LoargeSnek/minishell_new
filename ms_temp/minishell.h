@@ -49,6 +49,7 @@ typedef struct s_hd
 	char		*name;
 	int			fd;
 	char		*eof;
+	int			read;
 	struct s_hd	*next;
 }			t_hd;
 
@@ -107,11 +108,12 @@ int			stall_heredoc(t_hd *hds, int squotes, char **envp);
 t_hd		*create_heredocs(t_data *data, int squotes, char **envp);
 t_hd		*last_del(t_hd *hds);
 void		destroy_hds(t_hd **hds);
-t_hd		*create_empty_hd();
+t_hd		*create_empty_hd(void);
 void		open_hds(t_hd *hds);
 void		close_and_destroy(t_hd **hd);
 void		close_fds(t_hd *hds);
 void		free_hds_args(t_hd *hds);
+t_hd		*next_hd(t_hd *hd);
 
 // check_rd
 int			check_rd(t_data *data, char m);

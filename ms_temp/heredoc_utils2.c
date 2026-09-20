@@ -58,6 +58,7 @@ static t_hd	*make_node(int i, t_data *data, int squotes, char **envp)
 	new->name = c_strjoin(new->name, num);
 	new->name = c_strjoin(new->name, ft_strdup(".tmp"));
 	new->fd = open(new->name, O_RDWR | O_CREAT, 0777);
+	new->read = 0;
 	new->next = NULL;
 	new->eof = ft_strdup(data->str);
 	if (!squotes)
@@ -65,7 +66,7 @@ static t_hd	*make_node(int i, t_data *data, int squotes, char **envp)
 	return (new);
 }
 
-static void add_back(t_hd **head, t_hd *new)
+static void	add_back(t_hd **head, t_hd *new)
 {
 	t_hd	*r;
 
