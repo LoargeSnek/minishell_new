@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   expand.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 12:47:00 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/14 00:40:16 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 14:48:43 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ char	*expand(char *var, char **env)
 	int	e;
 
 	s = 0;
-	while (var[s] != '\0')
+	while (var && var[s] != '\0')
 	{
 		while (var[s] != '\0' && var[s] != '$')
 			s++;
