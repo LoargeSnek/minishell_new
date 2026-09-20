@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:06:22 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 19:06:31 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 12:45:15 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,22 +26,17 @@ static int	final_run_b(t_bc bc, char **args, t_hd *hd)
 	return (status);
 }
 
-static int	final_run_c(t_bc bc, char **args, int *fds, t_hd *hd)
+static int	final_run_c(t_bc bc, char **args)
 {
 	pid_t	goo;
 	int		status;
 
-	(void)hd;
 	status = 0;
 	args = make_args(bc.data);
 	{
 		goo = fork();
 		if (goo == 0)
-		{
-			closefds(NULL, fds[0], fds[1]);
-			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
-		}
 		waitpid(goo, &status, 0);
 	}
 	if (WIFEXITED(status))
@@ -99,7 +94,7 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)
 			*status = 127;
 		}
 		else
-			*status = final_run_c(bc, fr.args, fr.fds, fr.hd);
+			*status = final_run_c(bc, fr.args);
 		return (1);
 	}
 	else if (!(*first))
