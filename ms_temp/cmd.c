@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:13:15 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 18:20:01 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/20 19:59:28 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,22 +16,29 @@
 
 void	cmd(char *cmdl, char **args, t_env *env, t_bc bc)
 {
-	char	**envp;
-	int		status;
+	char		**envp;
+	struct stat	sb;
+	int			status;
 
 	envp = make_env_array(env);
-	execve(cmdl, args, envp);
-	perror(cmdl);
-	if (errno == ENOENT)
-		status = 127;
-	else
+	if (stat(cmdl, &sb) == 0 && S_ISDIR(sb.st_mode))
+	{
+		ft_putstr_fd(cmdl, STDERR_FILENO);
+		ft_putstr_fd(": Is a directory\n", STDERR_FILENO);
 		status = 126;
+	}
+	else
+	{
+		execve(cmdl, args, envp);
+		perror(cmdl);
+		if (errno == ENOENT)
+			status = 127;
+		else
+			status = 126;
+	}
 	reset_free_list(bc.data);
-	if (args)
-		free_array(args);
-	if (env)
-		freeenv(&env);
-	if (envp)
-		free_array(envp);
+	free_array(args);
+	freeenv(&env);
+	free_array(envp);
 	exit(status);
 }

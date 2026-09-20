@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   path_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 05:42:17 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 19:48:38 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,12 +96,7 @@ char	*search_in_path(char *str, char **env)
 	if (!str || !env)
 		return (NULL);
 	if (ft_strchr(str, '/'))
-	{
-		if (access(str, X_OK) == 0 && stat(str, &stat_buf)
-			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
 			return (ft_strdup(str));
-		return (NULL);
-	}
 	path = get_path(env);
 	if (!path)
 		return (NULL);

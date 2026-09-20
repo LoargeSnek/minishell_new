@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:57:57 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 18:43:12 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/20 20:27:23 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,9 @@ int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr)
 		single_run_b(bc, fr.fds, static_var, fr.hd);
 		return (1);
 	}
-	else if (bc.data->type == CMD && ft_strcmp(bc.data->str, ".")
-		&& ft_strcmp(bc.data->str, "..") && ft_strcmp(bc.data->str, "/"))
+	else if (bc.data->type == CMD)
 	{
-		if (!ft_strchr(bc.data->str, '/') && !bc.data->cmd_path)
+		if (!bc.data->cmd_path)
 		{
 			ft_putstr_fd(bc.data->str, STDERR_FILENO);
 			ft_putstr_fd(": command not found\n", STDERR_FILENO);
