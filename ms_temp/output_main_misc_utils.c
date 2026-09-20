@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   output_main_misc_utils.c                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:14:30 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/24 13:14:40 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/20 22:27:47 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,19 +23,6 @@ void	find_next_cmd(t_data **data)
 		}
 		(*data) = (*data)->next;
 	}
-}
-
-void	closefds(int p[2], int in, int out)
-{
-	if (p)
-	{
-		close(p[1]);
-		close(p[0]);
-	}
-	if (out)
-		close(out);
-	if (in)
-		close(in);
 }
 
 int	is_command(t_bc bc, int *in_out, t_hd *hd, char **args)

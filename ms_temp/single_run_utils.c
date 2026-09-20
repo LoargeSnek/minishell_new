@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/19 13:57:57 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 20:27:23 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/20 22:23:39 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,11 +14,11 @@
 #include "minishell.h"
 
 
-int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr)
+int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *std)
 {
 	if (bc.data->type == BUILTIN)
 	{
-		single_run_b(bc, fr.fds, static_var, fr.hd);
+		single_run_b(bc, static_var, fr.hd);
 		return (1);
 	}
 	else if (bc.data->type == CMD)
@@ -30,7 +30,7 @@ int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr)
 			*static_var = 127;
 			return (1);
 		}
-		single_run_c(bc, fr.fds, static_var, fr.hd);
+		single_run_c(bc, static_var, fr.hd, std);
 		return (1);
 	}
 	return (0);
