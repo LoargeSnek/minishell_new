@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:13:15 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 19:59:28 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/20 20:41:50 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,8 +30,9 @@ void	cmd(char *cmdl, char **args, t_env *env, t_bc bc)
 	else
 	{
 		execve(cmdl, args, envp);
+		status = errno;
 		perror(cmdl);
-		if (errno == ENOENT)
+		if (status == ENOENT)
 			status = 127;
 		else
 			status = 126;
