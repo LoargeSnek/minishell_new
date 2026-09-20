@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 14:17:09 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 02:00:22 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 20:57:49 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,20 +88,22 @@ static int	add_word_tokens(t_data **head, char *input, int *i,
 	return (free(fields), 1);
 }
 
-// Parameters: input is the command line and env is the environment.
-// Returns: the doubly linked token list, or NULL on failure or NULL input.
-// Used as the main entry point for tokenizing commands and operators.
 t_data	*tokenizer_main(char *input, char **env)
 {
 	t_data			*head;
 	enum e_type		token_type;
+	enum e_type		operator;
 	int				i;
+	int				command_seen;
+	int				expect_redir_target;
 
 	if (!input)
 		return (NULL);
 	head = NULL;
 	token_type = CMD;
 	i = 0;
+	command_seen = 0;
+	expect_redir_target = 0;
 	while (input[i])
 	{
 		while (input[i] && is_ws(input[i]))
@@ -110,11 +112,29 @@ t_data	*tokenizer_main(char *input, char **env)
 			break ;
 		if (is_operator(input[i]))
 		{
+			operator = operator_type(input + i);
 			if (!add_operator_token(&head, input, &i, env, &token_type))
 				return (NULL);
+			if (operator == PIPE)
+			{
+				command_seen = 0;
+				expect_redir_target = 0;
+			}
+			else
+				expect_redir_target = 1;
 		}
-		else if (!add_word_tokens(&head, input, &i, env, &token_type))
-			return (NULL);
+		else
+		{
+			if (expect_redir_target || command_seen)
+				token_type = ARG;
+			else
+				token_type = CMD;
+			if (!add_word_tokens(&head, input, &i, env, &token_type))
+				return (NULL);
+			if (!expect_redir_target)
+				command_seen = 1;
+			expect_redir_target = 0;
+		}
 	}
 	return (head);
 }
