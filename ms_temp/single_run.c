@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   single_run.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:04:13 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/01 23:37:45 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/20 18:34:34 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,6 @@ void	single_run_c(t_bc bc, int *std, int *static_var, t_hd *hd)
 void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
 {
 	int			std[2];
-	int			first;
 	t_bc		bc;
 	t_fr_c		fr;
 
@@ -111,10 +110,10 @@ void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
 	std[0] = dup(0);
 	std[1] = dup(1);
 	fr = make_fr(NULL, std, hd);
-	first = 0;
 	while (data)
 	{
-		if (single_run_main_loop(bc, static_var, fr, &first) == 1)
+		bc.data = data;
+		if (single_run_main_loop(bc, static_var, fr) == 1)
 			return ;
 		data = data->next;
 	}

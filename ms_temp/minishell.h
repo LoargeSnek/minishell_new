@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 13:08:32 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/03 17:06:16 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/20 18:18:55 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,7 @@ int			wordcount(const char *s, char c);
 void		close_hd(t_hd *heredoc);
 
 //single_run_utils
-void		first_handler(t_data *data, int *first, int *static_var);
-int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr,
-				int *first);
+int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr);
 
 //bc utils
 t_bc		make_bc(t_data *data, t_env *env);
