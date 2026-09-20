@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:04:13 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 18:34:34 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/20 19:21:32 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,16 +100,35 @@ void	single_run_c(t_bc bc, int *std, int *static_var, t_hd *hd)
 	free_array(args);
 }
 
+static int	has_command(t_data *data)
+{
+	while (data)
+	{
+		if (data->type == CMD || data->type == BUILTIN)
+			return (1);
+		data = data->next;
+	}
+	return (0);
+}
+
 void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
 {
-	int			std[2];
-	t_bc		bc;
-	t_fr_c		fr;
+	int		std[2];
+	t_bc	bc;
+	t_fr_c	fr;
 
 	bc = make_bc(data, env);
 	std[0] = dup(0);
 	std[1] = dup(1);
 	fr = make_fr(NULL, std, hd);
+	if (!has_command(data))
+	{
+		prep_redir(bc, static_var, hd);
+		dup2(std[0], 0);
+		dup2(std[1], 1);
+		closefds(NULL, std[0], std[1]);
+		return ;
+	}
 	while (data)
 	{
 		bc.data = data;
@@ -119,6 +138,5 @@ void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
 	}
 	dup2(std[0], 0);
 	dup2(std[1], 1);
-	close(std[0]);
-	close(std[1]);
+	closefds(NULL, std[0], std[1]);
 }
