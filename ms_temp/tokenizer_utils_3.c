@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 06:01:06 by anton             #+#    #+#             */
-/*   Updated: 2026/09/20 15:57:32 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 15:57:11 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,26 @@ void	split_unquoted_init(int *word_count, char *input,
 	*start = 0;
 }
 
+void	*split_unqouted_init(char *input, int *word_count,
+			int *count, int *start)
+{
+	t_split_result	*result;
+
+	result = malloc(sizeof(t_split_result));
+	if (!result)
+		return (free(input), NULL);
+	result->leading_ws = (input[0] && is_ws(input[0]));
+	result->trailing_ws = (ft_strlen(input) > 0
+			&& is_ws(input[ft_strlen(input) - 1]));
+	*word_count = count_split_words(input);
+	result->parts = malloc(sizeof(char *) * (*word_count + 1));
+	if (!result->parts)
+		return (free(result), free(input), NULL);
+	*count = 0;
+	*start = 0;
+	return (result);
+}
+
 static t_split_result	*split_unquoted(char *input)
 {
 	t_split_result	*result;
@@ -31,18 +51,9 @@ static t_split_result	*split_unquoted(char *input)
 	int				start;
 	int				end;
 
-	result = malloc(sizeof(t_split_result));
+	result = split_unqouted_init(input, &word_count, &count, &start);
 	if (!result)
-		return (free(input), NULL);
-	result->leading_ws = (input[0] && is_ws(input[0]));
-	result->trailing_ws = (ft_strlen(input) > 0
-			&& is_ws(input[ft_strlen(input) - 1]));
-	word_count = count_split_words(input);
-	result->parts = malloc(sizeof(char *) * (word_count + 1));
-	if (!result->parts)
-		return (free(result), free(input), NULL);
-	count = 0;
-	start = 0;
+		return (NULL);
 	while (input[start] && count < word_count)
 	{
 		while (input[start] && is_ws(input[start]))
@@ -52,16 +63,12 @@ static t_split_result	*split_unquoted(char *input)
 			end++;
 		result->parts[count] = ft_substr(input, start, end - start);
 		if (!result->parts[count])
-		{
-			free_split_words(result->parts, count);
-			return (free(result), free(input), NULL);
-		}
+			return (free_split_words(result->parts, count),
+				free(result), free(input), NULL);
 		count++;
 		start = end;
 	}
-	result->parts[count] = NULL;
-	free(input);
-	return (result);
+	return (result->parts[count] = NULL, free(input), result);
 }
 
 t_split_result	*parse_plain_part(char *input, int *i, char **env)

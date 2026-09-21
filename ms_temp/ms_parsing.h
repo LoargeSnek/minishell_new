@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 21:11:18 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 15:47:47 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,10 +44,17 @@ typedef struct s_data
 
 typedef struct s_split_result
 {
-    char	**parts;
-    int		leading_ws;
-    int		trailing_ws;
+	char	**parts;
+	int		leading_ws;
+	int		trailing_ws;
 }	t_split_result;
+
+typedef struct s_add_token
+{
+	int			i;
+	char		**env;
+	enum e_type	type;
+}	t_add_token;
 
 //status_expand
 char			*status_expand(char *input, int status);
@@ -74,12 +81,12 @@ char			*join_path(char *dir, int dir_len, char *name);
 //t_data utility functions
 void			t_data_add_back(t_data **head, t_data *create);
 t_data			*t_data_new(char *str, enum e_quotes quotes,
-				enum e_type token_type, char **env);
+					enum e_type token_type, char **env);
 
 //tokenizer utils
 int				is_operator(char c);
 char			**parse_words(char *input, int *i, enum e_quotes *quotes,
-				char **env);
+					char **env);
 int				is_builtin(char *str);
 int				is_operator(char c);
 int				operator_len(char *input);
@@ -87,7 +94,7 @@ enum e_type		operator_type(char *input);
 int				count_split_words(char *input);
 void			free_split_words(char **words, int count);
 char			*parse_quoted_part(char *input, int *i,
-				enum e_quotes *quotes, char **env);
+					enum e_quotes *quotes, char **env);
 t_split_result	*parse_plain_part(char *input, int *i, char **env);
 
 #endif

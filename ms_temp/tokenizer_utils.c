@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/20 15:56:49 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 13:49:34 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-// Parameters: fields is the field array and part is text to append.
-// Returns: 1 on success, otherwise 0 on allocation failure.
-// Used to append text to the currently active field.
 static int	append_to_last(char **fields, int count, char *part)
 {
 	char	*joined;
@@ -31,10 +28,6 @@ static int	append_to_last(char **fields, int count, char *part)
 	return (1);
 }
 
-// Parameters: fields is the field-array address, count is its length,
-// and part is a new field to append.
-// Returns: 1 on success, otherwise 0 on allocation failure.
-// Used to add one new field created by unquoted word splitting.
 static int	add_field(char ***fields, int *count, char *part)
 {
 	char	**new_fields;
@@ -57,10 +50,6 @@ static int	add_field(char ***fields, int *count, char *part)
 	return (1);
 }
 
-// Parameters: fields is the field-array address, count is its length,
-// and parts contains the fields produced by an unquoted expansion.
-// Returns: 1 on success, otherwise 0 on allocation failure.
-// Used to merge split unquoted fields with the current complete word.
 static int	merge_plain_parts(char ***fields, int *count,
 		t_split_result *result)
 {
@@ -108,9 +97,6 @@ static void	remove_split_empty_tail(char **fields, int *count)
 	}
 }
 
-// Parameters: fields is the field-array address and count stores its length.
-// Returns: 1 on success, otherwise 0 on allocation failure.
-// Used to initialize the field array for one parsed shell word.
 int	parse_words_init(char ***fields, int *count)
 {
 	*fields = malloc(sizeof(char *) * 2);
