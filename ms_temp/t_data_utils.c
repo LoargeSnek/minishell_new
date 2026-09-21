@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   t_data_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:58:42 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 13:56:44 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 18:21:21 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,11 +58,7 @@ t_data	*t_data_new(char *str, enum e_quotes quotes,
 	new->type = token_type;
 	new->cmd_path = NULL;
 	if (token_type == CMD)
-	{
 		new->cmd_path = search_in_path(str, env);
-		if (!new->cmd_path)
-			new->type = ARG;
-	}
 	new->next = NULL;
 	new->prev = NULL;
 	return (new);

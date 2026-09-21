@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   path_utils.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 05:42:17 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/20 20:52:01 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,15 +43,16 @@ static char	*join_path(char *dir, int dir_len, char *name)
 // Used before searching for a command in PATH.
 static char	*get_path(char **env)
 {
-	int	i;
+	int		i;
+	char	*default_path = "/usr/local/bin:/usr/bin:/bin";
 
 	if (!env)
-		return (NULL);
+		return (default_path);
 	i = 0;
 	while (env[i] && ft_strncmp(env[i], "PATH=", 5) != 0)
 		i++;
 	if (!env[i])
-		return (NULL);
+		return (default_path);
 	return (env[i] + 5);
 }
 
@@ -91,17 +92,11 @@ static char	*search_path_entries(char *path, char *name)
 char	*search_in_path(char *str, char **env)
 {
 	char		*path;
-	struct stat	stat_buf;
 
 	if (!str || !env)
 		return (NULL);
 	if (ft_strchr(str, '/'))
-	{
-		if (access(str, X_OK) == 0 && stat(str, &stat_buf)
-			== 0 && (stat_buf.st_mode & S_IFDIR) == 0)
 			return (ft_strdup(str));
-		return (NULL);
-	}
 	path = get_path(env);
 	if (!path)
 		return (NULL);

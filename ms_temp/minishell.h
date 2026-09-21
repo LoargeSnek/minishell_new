@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   minishell.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 13:08:32 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/03 17:06:16 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/20 22:27:47 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,9 +80,7 @@ int			wordcount(const char *s, char c);
 void		close_hd(t_hd *heredoc);
 
 //single_run_utils
-void		first_handler(t_data *data, int *first, int *static_var);
-int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr,
-				int *first);
+int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *fds);
 
 //bc utils
 t_bc		make_bc(t_data *data, t_env *env);
@@ -121,8 +119,8 @@ void		check_rd_exit(t_data *data, char m);
 
 // single_run
 void		single_run(t_data *data, t_env *env, int *static_var, t_hd *hd);
-void		single_run_b(t_bc bc, int *std, int *static_var, t_hd *hd);
-void		single_run_c(t_bc bc, int *std, int *static_var, t_hd *hd);
+void		single_run_b(t_bc bc, int *static_var, t_hd *hd);
+void		single_run_c(t_bc bc, int *static_var, t_hd *hd, int *fds);
 
 // final_run
 int			final_run(t_bc bc, char **args, int *fds, t_hd *hd);
@@ -141,7 +139,6 @@ void		cmd(char *cmd, char **args, t_env *env, t_bc bc);
 
 // output_main utils
 void		find_next_cmd(t_data **data);
-void		closefds(int p[2], int in, int out);
 int			is_command(t_bc bc, int *in_out, t_hd *hd, char **args);
 void		del_ignores(t_env **env);
 
