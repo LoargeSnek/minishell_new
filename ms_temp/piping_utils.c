@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   piping_utils.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:08:50 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/01 22:10:27 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/21 12:24:43 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,21 +45,30 @@ void	make_pipes_c(t_bc bc, char **args, int *fds, t_hd *hd)
 	int		status;
 
 	status = 0;
-	pipe(p);
-	dup2(p[1], 1);
-	close(p[1]);
-	if (!prep_redir(bc, &status, hd))
+	if (!bc.data->cmd_path)
 	{
-		goo = fork();
-		if (goo == 0)
-		{
-			close(p[0]);
-			close(fds[0]);
-			close(fds[1]);
-			close_and_destroy(&hd);
-			cmd(bc.data->cmd_path, args, bc.env, bc);
-		}
+		ft_putstr_fd(bc.data->str, STDERR_FILENO);
+		ft_putstr_fd(": command not found\n", STDERR_FILENO);
 	}
-	dup2(p[0], 0);
-	close(p[0]);
+	else
+	{
+		pipe(p);
+		dup2(p[1], 1);
+		close(p[1]);
+		if (!prep_redir(bc, &status, hd))
+		{
+			goo = fork();
+			if (goo == 0)
+			{
+				close(p[0]);
+				close(fds[0]);
+				close(fds[1]);
+				close_and_destroy(&hd);
+				cmd(bc.data->cmd_path, args, bc.env, bc);
+			}
+		}
+		dup2(p[0], 0);
+		close(p[0]);
+	}
+
 }

@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:06:22 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/21 12:45:15 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 12:45:54 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void	first_check(t_bc bc, t_fr_c fr, int *status, int *first)
 	*first = 1;
 }
 
-int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)
+int	final_run_ifs(t_bc bc, t_fr_c fr, int *status)
 {
 	if (bc.data->type == BUILTIN)
 	{
@@ -87,7 +87,7 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)
 	{
 		if (prep_redir(bc, status, fr.hd) == 1)
 			return (1);
-		if (!ft_strchr(bc.data->str, '/') && !bc.data->cmd_path)
+		if (!bc.data->cmd_path)
 		{
 			ft_putstr_fd(bc.data->str, STDERR_FILENO);
 			ft_putstr_fd(": command not found\n", STDERR_FILENO);
@@ -97,25 +97,21 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status, int *first)
 			*status = final_run_c(bc, fr.args);
 		return (1);
 	}
-	else if (!(*first))
-		first_check(bc, fr, status, first);
 	return (0);
 }
 
 int	final_run(t_bc bc, char **args, int *fds, t_hd *hd)
 {
 	int			status;
-	int			first;
 	t_fr_c		fr;
 
-	first = 0;
 	status = 0;
 	if (!bc.data || bc.data->str[0] == '\0')
 		return (0);
 	while (bc.data)
 	{
 		fr = make_fr(args, fds, hd);
-		if (final_run_ifs(bc, fr, &status, &first) == 1)
+		if (final_run_ifs(bc, fr, &status) == 1)
 			return (status);
 		if (!bc.data->next)
 			break ;
