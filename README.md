@@ -131,6 +131,7 @@ The Readline Function, which is used both for standard input as well as Heredoc 
 
 stackoverflow.com
 youtube.com
+geeksforgeeks.org
 the C man Pages
 
 no AI was used in the making of this Project.
