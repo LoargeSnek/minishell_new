@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-t_hd	*create_empty_hd()
+t_hd	*create_empty_hd(void)
 {
 	t_hd	*new;
 
@@ -24,6 +24,20 @@ t_hd	*create_empty_hd()
 	new->eof = NULL;
 	new->next = NULL;
 	return (new);
+}
+
+t_hd	*next_hd(t_hd *hd)
+{
+	while (hd != NULL)
+	{
+		if (hd->read == 0)
+		{
+			hd->read = 1;
+			return (hd);
+		}
+		hd = hd->next;
+	}
+	return (NULL);
 }
 
 void	open_hds(t_hd *hds)

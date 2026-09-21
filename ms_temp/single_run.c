@@ -43,7 +43,9 @@ int	prep_redir(t_bc bc, int *static_var, t_hd *hd)
 	{
 		if (bc.data->type == HEREDOC)
 		{
-			dup2(last_del(hd)->fd, 0);
+			hd = next_hd(hd);
+			if (hd != NULL)
+				dup2(hd->fd, 0);
 			break ;
 		}
 		if (!bc.data->next || bc.data->next->type == PIPE)

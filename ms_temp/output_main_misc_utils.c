@@ -59,6 +59,13 @@ int	is_command(t_bc bc, int *in_out, t_hd *hd, char **args)
 	return (0);
 }
 
+void	del_tmp(t_env **tmp)
+{
+	free((*tmp)->name);
+	free((*tmp)->str);
+	free(*tmp);
+}
+
 void	del_ignores(t_env **env)
 {
 	t_env	*tmp;
@@ -68,9 +75,7 @@ void	del_ignores(t_env **env)
 	{
 		tmp = *env;
 		*env = (*env)->next;
-		free(tmp->name);
-		free(tmp->str);
-		free(tmp);
+		del_tmp(&tmp);
 	}
 	if (*env == NULL)
 		return ;
