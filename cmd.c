@@ -32,6 +32,7 @@ void	cmd(char *cmdl, char **args, t_env *env, t_bc bc)
 	char		**envp;
 	int			status;
 
+	signal(SIGQUIT, SIG_DFL);
 	envp = make_env_array(env);
 	status = path_is_dir(cmdl);
 	if (status == 1)
