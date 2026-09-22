@@ -26,8 +26,10 @@ t_hd	*create_empty_hd(void)
 	return (new);
 }
 
-t_hd	*next_hd(t_hd *hd)
+t_hd	*next_hd(t_hd *hd, t_data *data)
 {
+	if (find_pipe(data) == 0)
+		return (last_del(hd));
 	while (hd != NULL)
 	{
 		if (hd->read == 0)

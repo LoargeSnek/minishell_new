@@ -111,7 +111,7 @@ void		open_hds(t_hd *hds);
 void		close_and_destroy(t_hd **hd);
 void		close_fds(t_hd *hds);
 void		free_hds_args(t_hd *hds);
-t_hd		*next_hd(t_hd *hd);
+t_hd		*next_hd(t_hd *hd, t_data *data);
 
 // check_rd
 int			check_rd(t_data *data, char m);

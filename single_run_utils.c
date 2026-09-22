@@ -66,7 +66,7 @@ int	prep_redir(t_bc bc, int *static_var, t_hd *hd)
 	{
 		if (bc.data->type == HEREDOC)
 		{
-			hd = next_hd(hd);
+			hd = next_hd(hd, bc.data);
 			if (hd != NULL)
 				dup2(hd->fd, 0);
 			break ;
@@ -110,6 +110,8 @@ void	single_run_c(t_bc bc, int *static_var, t_hd *hd, int *fds)
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
 		waitpid(goo, static_var, 0);
+		if (g_signal_global_variable == 1)
+			write(1, "\n", 1);
 	}
 	if (WIFEXITED(*static_var))
 		*static_var = WEXITSTATUS(*static_var);

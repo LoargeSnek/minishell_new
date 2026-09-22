@@ -28,6 +28,7 @@ void	destroy_hds(t_hd **hds)
 
 	while (*hds != NULL)
 	{
+		unlink((*hds)->name);
 		free((*hds)->name);
 		close((*hds)->fd);
 		free((*hds)->eof);
