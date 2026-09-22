@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/22 12:05:43 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/22 15:31:37 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,6 +84,6 @@ char	*search_in_path(char *str, char **env)
 		return (ft_strdup(str));
 	path = get_path(env);
 	if (!path)
-		return (NULL);
+		return (search_path_entries(".", str));
 	return (search_path_entries(path, str));
 }
