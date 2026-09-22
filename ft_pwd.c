@@ -18,6 +18,8 @@ int	ft_pwd(t_env *env)
 	char	*cwd;
 
 	pwd = fetch("PWD", env);
+	if (!pwd)
+		return (0);
 	cwd = get_value(pwd->str);
 	if (!cwd)
 		return (1);

@@ -19,9 +19,11 @@ static int	go_to_home(t_env *env)
 	t_env	*home;
 	char	buf[PATH_MAX];
 
+	home = fetch("HOME", env);
+	if (!home)
+		return (0);
 	pwd = fetch("PWD", env);
 	o_pwd = fetch("OLDPWD", env);
-	home = fetch("HOME", env);
 	if (chdir(get_value(home->str)) == -1)
 	{
 		ft_putstr_fd("minishell: cd: ", 2);
@@ -43,8 +45,10 @@ static int	go_to_oldpwd(t_env *env)
 	t_env	*o_pwd;
 	char	buf[PATH_MAX];
 
-	pwd = fetch("PWD", env);
 	o_pwd = fetch("OLDPWD", env);
+	if (!o_pwd)
+		return (0);
+	pwd = fetch("PWD", env);
 	tmp = get_value(o_pwd->str);
 	if (tmp == NULL)
 		return (1);
