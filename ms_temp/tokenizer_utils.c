@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/21 13:49:34 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/22 10:16:25 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,20 @@ static int	add_field(char ***fields, int *count, char *part)
 	return (1);
 }
 
+int	parts_into_fields(char ***fields, int *count, char **parts, int *i)
+{
+	if (!append_to_last(*fields, *count, parts[0]))
+		return (0);
+	*i = 1;
+	while (parts[*i])
+	{
+		if (!add_field(fields, count, parts[*i]))
+			return (0);
+		*i = *i + 1;
+	}
+	return (1);
+}
+
 static int	merge_plain_parts(char ***fields, int *count,
 		t_split_result *result)
 {
@@ -66,15 +80,8 @@ static int	merge_plain_parts(char ***fields, int *count,
 	}
 	if (parts && parts[0])
 	{
-		if (!append_to_last(*fields, *count, parts[0]))
+		if (!parts_into_fields(fields, count, parts, &i))
 			return (0);
-		i = 1;
-		while (parts[i])
-		{
-			if (!add_field(fields, count, parts[i]))
-				return (0);
-			i++;
-		}
 	}
 	if (result->trailing_ws
 		&& (*fields)[*count - 1][0] != '\0')
@@ -82,9 +89,7 @@ static int	merge_plain_parts(char ***fields, int *count,
 		if (!add_field(fields, count, ft_strdup("")))
 			return (0);
 	}
-	free(parts);
-	free(result);
-	return (1);
+	return (free(parts), free(result), 1);
 }
 
 static void	remove_split_empty_tail(char **fields, int *count)
@@ -97,7 +102,7 @@ static void	remove_split_empty_tail(char **fields, int *count)
 	}
 }
 
-int	parse_words_init(char ***fields, int *count)
+int	parse_words_init(char ***fields, t_parse_words *pw_util, int *count)
 {
 	*fields = malloc(sizeof(char *) * 2);
 	if (!*fields)
@@ -111,6 +116,8 @@ int	parse_words_init(char ***fields, int *count)
 	}
 	(*fields)[1] = NULL;
 	*count = 1;
+	pw_util->split_tail = 0;
+	pw_util->saw_quoted = 0;
 	return (1);
 }
 
@@ -132,13 +139,10 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 	t_split_result	*result;
 	char			*part;
 	int				count;
-	int				split_tail;
-	int				saw_quoted;
+	t_parse_words	pw_util;
 
-	if (!parse_words_init(&fields, &count))
+	if (!parse_words_init(&fields, &pw_util, &count))
 		return (NULL);
-	split_tail = 0;
-	saw_quoted = 0;
 	while (input[*i] && !is_ws(input[*i]) && !is_operator(input[*i]))
 	{
 		if (input[*i] == '\'' || input[*i] == '\"')
@@ -146,21 +150,21 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 			part = parse_quoted_part(input, i, quotes, env);
 			if (!part || !append_to_last(fields, count, part))
 				return (NULL);
-			saw_quoted = 1;
-			split_tail = 0;
+			pw_util.saw_quoted = 1;
+			pw_util.split_tail = 0;
 		}
 		else
 		{
 			result = parse_plain_part(input, i, env);
 			if (!result)
 				return (NULL);
-			split_tail = result->trailing_ws;
+			pw_util.split_tail = result->trailing_ws;
 			if (!merge_plain_parts(&fields, &count, result))
 				return (NULL);
 		}
 	}
-	if (split_tail)
+	if (pw_util.split_tail)
 		remove_split_empty_tail(fields, &count);
-	remove_empty_unquoted_word(fields, &count, saw_quoted);
+	remove_empty_unquoted_word(fields, &count, pw_util.saw_quoted);
 	return (fields);
 }

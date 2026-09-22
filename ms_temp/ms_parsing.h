@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parsing.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
+/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/21 15:47:47 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/22 10:09:05 by anton            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,8 +53,16 @@ typedef struct s_add_token
 {
 	int			i;
 	char		**env;
+	int			command_seen;
+	int			expect_redir_target;
 	enum e_type	type;
 }	t_add_token;
+
+typedef struct s_parse_words
+{
+	int	split_tail;
+	int	saw_quoted;
+}	t_parse_words;
 
 //status_expand
 char			*status_expand(char *input, int status);
@@ -96,5 +104,8 @@ void			free_split_words(char **words, int count);
 char			*parse_quoted_part(char *input, int *i,
 					enum e_quotes *quotes, char **env);
 t_split_result	*parse_plain_part(char *input, int *i, char **env);
+int				add_operator_token(t_data **head, char *input,
+					t_add_token *add_token);
+int				add_word_tokens(t_data **head, char *input, t_add_token *add);
 
 #endif
