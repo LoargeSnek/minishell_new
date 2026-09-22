@@ -30,6 +30,9 @@ int	quote_check(char *input)
 		i++;
 	}
 	if (sq % 2 == 1 || dq % 2 == 1)
+	{
+		write(2, "Syntax error: missing quote\n", 29);
 		return (1);
+	}
 	return (0);
 }

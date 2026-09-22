@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils_2.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:06:45 by anton             #+#    #+#             */
-/*   Updated: 2026/09/07 13:14:19 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/21 13:51:04 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 #include "minishell.h"
 #include <unistd.h>
 
-// Parameters: str is the command name to check.
-// Returns: 1 for a builtin, otherwise 0.
 int	is_builtin(char *str)
 {
 	return (ft_strcmp(str, "echo") == 0
@@ -27,15 +25,11 @@ int	is_builtin(char *str)
 		|| ft_strcmp(str, "exit") == 0);
 }
 
-// Parameters: c is the character to test.
-// Returns: 1 for a shell operator, otherwise 0.
 int	is_operator(char c)
 {
 	return (c == '|' || c == '<' || c == '>');
 }
 
-// Parameters: input points to the beginning of an operator.
-// Returns: 2 for "<<" or ">>", otherwise 1.
 int	operator_len(char *input)
 {
 	if ((input[0] == '<' && input[1] == '<')
@@ -44,8 +38,6 @@ int	operator_len(char *input)
 	return (1);
 }
 
-// Parameters: input points to the beginning of an operator.
-// Returns: the enum value corresponding to that operator.
 enum e_type	operator_type(char *input)
 {
 	if (input[0] == '|')

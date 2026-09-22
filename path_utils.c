@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/20 20:52:01 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 13:51:04 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,6 @@
 #include <stdlib.h>
 #include <sys/stat.h>
 
-// Parameters: dir is a PATH entry, dir_len its length, and name the command.
-// Returns: a newly allocated path, or NULL on allocation failure.
-// Used to combine one PATH directory with a command name.
 static char	*join_path(char *dir, int dir_len, char *name)
 {
 	char	*path;
@@ -38,27 +35,22 @@ static char	*join_path(char *dir, int dir_len, char *name)
 	return (path);
 }
 
-// Parameters: env is the environment array.
-// Returns: the PATH value, or NULL if PATH is absent.
-// Used before searching for a command in PATH.
 static char	*get_path(char **env)
 {
 	int		i;
-	char	*default_path = "/usr/local/bin:/usr/bin:/bin";
+	// char	*default_path;
 
-	if (!env)
-		return (default_path);
+	// default_path = "/usr/local/bin:/usr/bin:/bin";
+	// if (!env)
+	// 	return (default_path);
 	i = 0;
 	while (env[i] && ft_strncmp(env[i], "PATH=", 5) != 0)
 		i++;
 	if (!env[i])
-		return (default_path);
+		return (NULL); // not default_path
 	return (env[i] + 5);
 }
 
-// Parameters: path is PATH's value and name is the command name.
-// Returns: an executable path, or NULL if none is found.
-// Used to test every directory in PATH.
 static char	*search_path_entries(char *path, char *name)
 {
 	char		*full_path;
@@ -86,9 +78,6 @@ static char	*search_path_entries(char *path, char *name)
 	return (NULL);
 }
 
-// Parameters: str is a command name or explicit path, env is the environment.
-// Returns: an executable path, or NULL if it cannot be found.
-// Used when initializing the cmd_path field of a command token.
 char	*search_in_path(char *str, char **env)
 {
 	char		*path;
@@ -96,7 +85,7 @@ char	*search_in_path(char *str, char **env)
 	if (!str || !env)
 		return (NULL);
 	if (ft_strchr(str, '/'))
-			return (ft_strdup(str));
+		return (ft_strdup(str));
 	path = get_path(env);
 	if (!path)
 		return (NULL);

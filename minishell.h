@@ -30,7 +30,7 @@
 # include <sys/types.h>
 # include <sys/wait.h>
 
-extern int	g_signal_global_variable;
+extern volatile sig_atomic_t	g_signal_global_variable;
 
 typedef struct s_fds
 {
@@ -95,7 +95,7 @@ void		reset_ignore(t_env *env);
 int			is_in_squotes(char *s, int start, int end);
 
 //signals
-void		signal_exec_handler(int sig_int);
+int			signal_exec_handler(void);
 
 // heredoc
 t_hd		*initiate_heredoc(t_data *r, t_env *env);

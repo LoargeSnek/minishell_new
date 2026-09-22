@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:13:15 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 20:41:50 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 13:45:58 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,20 +14,27 @@
 #include <errno.h>
 #include <stdio.h>
 
+int	path_is_dir(char *path)
+{
+	struct stat	sb;
+
+	if (stat(path, &sb) == 0 && S_ISDIR(sb.st_mode))
+	{
+		ft_putstr_fd(path, STDERR_FILENO);
+		ft_putstr_fd(": Is a directory\n", STDERR_FILENO);
+		return (126);
+	}
+	return (1);
+}
+
 void	cmd(char *cmdl, char **args, t_env *env, t_bc bc)
 {
 	char		**envp;
-	struct stat	sb;
 	int			status;
 
 	envp = make_env_array(env);
-	if (stat(cmdl, &sb) == 0 && S_ISDIR(sb.st_mode))
-	{
-		ft_putstr_fd(cmdl, STDERR_FILENO);
-		ft_putstr_fd(": Is a directory\n", STDERR_FILENO);
-		status = 126;
-	}
-	else
+	status = path_is_dir(cmdl);
+	if (status == 1)
 	{
 		execve(cmdl, args, envp);
 		status = errno;

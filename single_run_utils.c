@@ -1,16 +1,39 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   single_run.c                                       :+:      :+:    :+:   */
+/*   single_run_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/07/24 13:04:13 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 22:25:06 by asadik           ###   ########.fr       */
+/*   Created: 2026/08/19 13:57:57 by flaltens          #+#    #+#             */
+/*   Updated: 2026/09/21 13:39:10 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft/libft.h"
 #include "minishell.h"
+
+int	single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *std)
+{
+	if (bc.data->type == BUILTIN)
+	{
+		single_run_b(bc, static_var, fr.hd);
+		return (1);
+	}
+	else if (bc.data->type == CMD)
+	{
+		if (!bc.data->cmd_path)
+		{
+			ft_putstr_fd(bc.data->str, STDERR_FILENO);
+			ft_putstr_fd(": command not found\n", STDERR_FILENO);
+			*static_var = 127;
+			return (1);
+		}
+		single_run_c(bc, static_var, fr.hd, std);
+		return (1);
+	}
+	return (0);
+}
 
 int	prep_redir2(t_bc bc, int *static_var)
 {
@@ -93,64 +116,4 @@ void	single_run_c(t_bc bc, int *static_var, t_hd *hd, int *fds)
 	else if (WIFSIGNALED(*static_var))
 		*static_var = (WTERMSIG(*static_var));
 	free_array(args);
-}
-
-static int	has_command(t_data *data)
-{
-	while (data)
-	{
-		if (data->type == CMD || data->type == BUILTIN)
-			return (1);
-		data = data->next;
-	}
-	return (0);
-}
-
-static void	restore_stdio(int *std)
-{
-	if (std[0] >= 0)
-	{
-		dup2(std[0], STDIN_FILENO);
-		close(std[0]);
-		std[0] = -1;
-	}
-	if (std[1] >= 0)
-	{
-		dup2(std[1], STDOUT_FILENO);
-		close(std[1]);
-		std[1] = -1;
-	}
-}
-
-void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
-{
-	int		std[2];
-	t_bc	bc;
-	t_fr_c	fr;
-
-	std[0] = dup(STDIN_FILENO);
-	std[1] = dup(STDOUT_FILENO);
-	if (std[0] < 0 || std[1] < 0)
-	{
-		if (std[0] >= 0)
-			close(std[0]);
-		if (std[1] >= 0)
-			close(std[1]);
-		return ;
-	}
-	bc = make_bc(data, env);
-	fr = make_fr(NULL, std, hd);
-	if (!has_command(data))
-		prep_redir(bc, static_var, hd);
-	else
-	{
-		while (data)
-		{
-			bc.data = data;
-			if (single_run_main_loop(bc, static_var, fr, std) == 1)
-				break ;
-			data = data->next;
-		}
-	}
-	restore_stdio(std);
 }

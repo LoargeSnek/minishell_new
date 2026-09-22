@@ -26,7 +26,7 @@ static int	final_run_b(t_bc bc, char **args, t_hd *hd)
 	return (status);
 }
 
-static int	final_run_c(t_bc bc, char **args)
+static int	final_run_c(t_bc bc, char **args, t_hd *hd)
 {
 	pid_t	goo;
 	int		status;
@@ -36,7 +36,10 @@ static int	final_run_c(t_bc bc, char **args)
 	{
 		goo = fork();
 		if (goo == 0)
+		{
+			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
+		}
 		waitpid(goo, &status, 0);
 	}
 	if (WIFEXITED(status))
@@ -94,7 +97,7 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status)
 			*status = 127;
 		}
 		else
-			*status = final_run_c(bc, fr.args);
+			*status = final_run_c(bc, fr.args, fr.hd);
 		return (1);
 	}
 	return (0);

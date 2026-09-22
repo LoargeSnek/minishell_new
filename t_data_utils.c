@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:58:42 by anton             #+#    #+#             */
-/*   Updated: 2026/09/20 18:21:21 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 13:51:04 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,6 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-// Parameters: head is the list address and new is the token to append.
-// Used to append a token to the doubly linked list.
 void	t_data_add_back(t_data **head, t_data *create)
 {
 	t_data	*last;
@@ -36,10 +34,6 @@ void	t_data_add_back(t_data **head, t_data *create)
 	create->prev = last;
 }
 
-// Parameters: str is token text, quotes is its quote state,
-// token_type is its type, and env is used for PATH lookup.
-// Returns: a new token, or NULL on allocation failure.
-// Used to initialize every word and operator token.
 t_data	*t_data_new(char *str, enum e_quotes quotes,
 		enum e_type token_type, char **env)
 {

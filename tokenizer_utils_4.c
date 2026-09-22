@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils_4.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 06:02:54 by anton             #+#    #+#             */
-/*   Updated: 2026/09/14 06:13:38 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/21 13:49:50 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,6 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-// Parameters: input is the expanded unquoted text.
-// Returns: the number of whitespace-separated words in input.
 int	count_split_words(char *input)
 {
 	int	count;
@@ -35,9 +33,6 @@ int	count_split_words(char *input)
 	return (count);
 }
 
-// Parameters: words is a partially initialized string array,
-// and count is the number of allocated strings.
-// Used to free an array after an allocation failure.
 void	free_split_words(char **words, int count)
 {
 	while (count > 0)
@@ -48,10 +43,6 @@ void	free_split_words(char **words, int count)
 	free(words);
 }
 
-// Parameters: input is the command line, i is the current index,
-// quotes stores the quote state, and env is used for expansion.
-// Returns: the parsed quoted section, or NULL on allocation failure.
-// Used to remove quote characters and expand double-quoted text.
 char	*parse_quoted_part(char *input, int *i,
 		enum e_quotes *quotes, char **env)
 {

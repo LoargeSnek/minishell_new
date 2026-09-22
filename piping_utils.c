@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/24 13:08:50 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/21 12:24:43 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/21 14:56:22 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,19 +38,25 @@ void	make_pipes_b(t_bc bc, char **args, t_hd *hd)
 	close(p[0]);
 }
 
+int	make_pips_init(t_bc bc)
+{
+	if (!bc.data->cmd_path)
+	{
+		ft_putstr_fd(bc.data->str, STDERR_FILENO);
+		ft_putstr_fd(": command not found\n", STDERR_FILENO);
+		return (1);
+	}
+	return (0);
+}
+
 void	make_pipes_c(t_bc bc, char **args, int *fds, t_hd *hd)
 {
 	pid_t	goo;
 	int		p[2];
 	int		status;
 
-	status = 0;
-	if (!bc.data->cmd_path)
-	{
-		ft_putstr_fd(bc.data->str, STDERR_FILENO);
-		ft_putstr_fd(": command not found\n", STDERR_FILENO);
-	}
-	else
+	status = make_pips_init(bc);
+	if (status == 0)
 	{
 		pipe(p);
 		dup2(p[1], 1);
@@ -70,5 +76,4 @@ void	make_pipes_c(t_bc bc, char **args, int *fds, t_hd *hd)
 		dup2(p[0], 0);
 		close(p[0]);
 	}
-
 }

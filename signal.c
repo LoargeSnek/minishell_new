@@ -12,29 +12,35 @@
 
 #include "minishell.h"
 
-int	g_signal_global_variable;
+volatile sig_atomic_t g_signal_global_variable = 0;
 
 void	signalhandler(int sig_int)
 {
 	(void)sig_int;
-	if (g_signal_global_variable == 0)
-	{
-		g_signal_global_variable = 1;
-		rl_on_new_line();
-		rl_replace_line("", 0);
-		ioctl(STDIN_FILENO, TIOCSTI, "\n");
-	}
-	return ;
+	g_signal_global_variable = 1;
 }
 
-void	signal_exec_handler(int sig_int)
+int	signal_exec_handler(void)
 {
-	(void)sig_int;
-	write(1, "\n", 1);
+	if (g_signal_global_variable)
+	{
+		write(STDOUT_FILENO, "^C\n", 4);
+		rl_on_new_line();
+		rl_replace_line("", 0);
+		rl_done = 1;
+	}
+	return 0;
 }
 
 void	signals_and_such(void)
 {
-	signal(SIGINT, signalhandler);
+	struct sigaction sa;
+
+	sa.sa_handler = signalhandler;
+	sigemptyset(&sa.sa_mask);
+	sa.sa_flags = 0;
+	sigaction(SIGINT, &sa, NULL);
 	signal(SIGQUIT, SIG_IGN);
+	rl_catch_signals = 0;
+	rl_event_hook = signal_exec_handler;
 }
