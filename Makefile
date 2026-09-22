@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: anton <anton@student.42.fr>                +#+  +:+       +#+         #
+#    By: asadik <asadik@student.42.fr>              +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/12 13:53:32 by flaltens          #+#    #+#              #
-#    Updated: 2026/09/22 09:43:57 by anton            ###   ########.fr        #
+#    Updated: 2026/09/22 12:01:18 by asadik           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -18,8 +18,6 @@ LIBFTOBJS = ./libft/ft_all_is.o ./libft/ft_atoi.o ./libft/ft_calloc.o ./libft/ft
 
 LIBFT = ./libft/libft.a
 
-DEPS =	$(OBJS:.o=.d)
-
 CC = cc
 RM = rm -f
 CFLAGS = -Wall -Wextra -Werror -g
@@ -28,7 +26,7 @@ NAME = minishell
 
 all:	$(NAME)
 
-$(NAME): $(OBJS) minishell.h ms_parsing.h $(LIBFT)
+$(NAME): $(OBJS) minishell.h ms_parsing.h libft/libft.h $(LIBFT)
 	$(CC) $(CFLAGS) -lreadline $(OBJS) ./libft/libft.a ./libft/ft_printf/libftprintf.a -o $(NAME)
 
 $(LIBFT): $(LIBFTOBJS)
@@ -45,5 +43,3 @@ fclean: clean
 re:	fclean $(NAME)
 
 .PHONY: all clean fclean re
-
--include $(DEPS)
