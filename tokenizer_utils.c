@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer_utils.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/22 10:16:25 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/22 12:37:32 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,94 +15,7 @@
 #include <unistd.h>
 #include <stdlib.h>
 
-static int	append_to_last(char **fields, int count, char *part)
-{
-	char	*joined;
-
-	joined = ft_strjoin(fields[count - 1], part);
-	if (!joined)
-		return (0);
-	free(fields[count - 1]);
-	free(part);
-	fields[count - 1] = joined;
-	return (1);
-}
-
-static int	add_field(char ***fields, int *count, char *part)
-{
-	char	**new_fields;
-	int		i;
-
-	new_fields = malloc(sizeof(char *) * (*count + 2));
-	if (!new_fields)
-		return (0);
-	i = 0;
-	while (i < *count)
-	{
-		new_fields[i] = (*fields)[i];
-		i++;
-	}
-	new_fields[*count] = part;
-	new_fields[*count + 1] = NULL;
-	free(*fields);
-	*fields = new_fields;
-	(*count)++;
-	return (1);
-}
-
-int	parts_into_fields(char ***fields, int *count, char **parts, int *i)
-{
-	if (!append_to_last(*fields, *count, parts[0]))
-		return (0);
-	*i = 1;
-	while (parts[*i])
-	{
-		if (!add_field(fields, count, parts[*i]))
-			return (0);
-		*i = *i + 1;
-	}
-	return (1);
-}
-
-static int	merge_plain_parts(char ***fields, int *count,
-		t_split_result *result)
-{
-	char	**parts;
-	int		i;
-
-	if (!result)
-		return (1);
-	parts = result->parts;
-	if (result->leading_ws && (*fields)[*count - 1][0] != '\0')
-	{
-		if (!add_field(fields, count, ft_strdup("")))
-			return (0);
-	}
-	if (parts && parts[0])
-	{
-		if (!parts_into_fields(fields, count, parts, &i))
-			return (0);
-	}
-	if (result->trailing_ws
-		&& (*fields)[*count - 1][0] != '\0')
-	{
-		if (!add_field(fields, count, ft_strdup("")))
-			return (0);
-	}
-	return (free(parts), free(result), 1);
-}
-
-static void	remove_split_empty_tail(char **fields, int *count)
-{
-	if (*count > 0 && fields[*count - 1][0] == '\0')
-	{
-		free(fields[*count - 1]);
-		fields[*count - 1] = NULL;
-		(*count)--;
-	}
-}
-
-int	parse_words_init(char ***fields, t_parse_words *pw_util, int *count)
+static int	parse_words_init(char ***fields, t_parse_words *pw_util, int *count)
 {
 	*fields = malloc(sizeof(char *) * 2);
 	if (!*fields)
@@ -121,7 +34,8 @@ int	parse_words_init(char ***fields, t_parse_words *pw_util, int *count)
 	return (1);
 }
 
-static void	remove_empty_unquoted_word(char **fields, int *count,
+// Remove empty unquoted words
+static void	reuw(char **fields, int *count,
 		int saw_quoted)
 {
 	if (!saw_quoted && *count == 1 && fields[0][0] == '\0')
@@ -132,17 +46,42 @@ static void	remove_empty_unquoted_word(char **fields, int *count,
 	}
 }
 
+static int	fields_from_plain(t_parse_words *pw_util,
+		t_fields_from_plain_words *ffpw, char ***fields, int *count)
+{
+	t_split_result	*result;
+
+	result = parse_plain_part(ffpw->input, ffpw->i, ffpw->env);
+	if (!result)
+		return (0);
+	pw_util->split_tail = result->trailing_ws;
+	if (!merge_plain_parts(fields, count, result))
+		return (0);
+	return (1);
+}
+
+static t_fields_from_plain_words	new_ffwp(char *input, int *i, char **env)
+{
+	t_fields_from_plain_words	ffwp;
+
+	ffwp.input = input;
+	ffwp.i = i;
+	ffwp.env = env;
+	return (ffwp);
+}
+
 char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 		char **env)
 {
-	char			**fields;
-	t_split_result	*result;
-	char			*part;
-	int				count;
-	t_parse_words	pw_util;
+	char						**fields;
+	char						*part;
+	int							count;
+	t_parse_words				pw_util;
+	t_fields_from_plain_words	ffwp;
 
 	if (!parse_words_init(&fields, &pw_util, &count))
 		return (NULL);
+	ffwp = new_ffwp(input, i, env);
 	while (input[*i] && !is_ws(input[*i]) && !is_operator(input[*i]))
 	{
 		if (input[*i] == '\'' || input[*i] == '\"')
@@ -153,18 +92,10 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 			pw_util.saw_quoted = 1;
 			pw_util.split_tail = 0;
 		}
-		else
-		{
-			result = parse_plain_part(input, i, env);
-			if (!result)
-				return (NULL);
-			pw_util.split_tail = result->trailing_ws;
-			if (!merge_plain_parts(&fields, &count, result))
-				return (NULL);
-		}
+		else if (!fields_from_plain(&pw_util, &ffwp, &fields, &count))
+			return (NULL);
 	}
 	if (pw_util.split_tail)
 		remove_split_empty_tail(fields, &count);
-	remove_empty_unquoted_word(fields, &count, pw_util.saw_quoted);
-	return (fields);
+	return (reuw(fields, &count, pw_util.saw_quoted), fields);
 }

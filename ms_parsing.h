@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ms_parsing.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/22 10:09:05 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/22 12:40:48 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,13 @@ typedef struct s_parse_words
 	int	saw_quoted;
 }	t_parse_words;
 
+typedef struct s_fields_from_plain_words
+{
+	char	*input;
+	int		*i;
+	char	**env;
+}	t_fields_from_plain_words;
+
 //status_expand
 char			*status_expand(char *input, int status);
 
@@ -107,5 +114,9 @@ t_split_result	*parse_plain_part(char *input, int *i, char **env);
 int				add_operator_token(t_data **head, char *input,
 					t_add_token *add_token);
 int				add_word_tokens(t_data **head, char *input, t_add_token *add);
+int				append_to_last(char **fields, int count, char *part);
+int				merge_plain_parts(char ***fields, int *count,
+					t_split_result *result);
+void			remove_split_empty_tail(char **fields, int *count);
 
 #endif

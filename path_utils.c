@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 12:54:29 by anton             #+#    #+#             */
-/*   Updated: 2026/09/21 13:51:04 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/22 12:05:43 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,16 +38,12 @@ static char	*join_path(char *dir, int dir_len, char *name)
 static char	*get_path(char **env)
 {
 	int		i;
-	// char	*default_path;
 
-	// default_path = "/usr/local/bin:/usr/bin:/bin";
-	// if (!env)
-	// 	return (default_path);
 	i = 0;
 	while (env[i] && ft_strncmp(env[i], "PATH=", 5) != 0)
 		i++;
 	if (!env[i])
-		return (NULL); // not default_path
+		return (NULL);
 	return (env[i] + 5);
 }
 

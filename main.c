@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: fscharf <fscharf@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 13:04:13 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/03 17:06:26 by fscharf          ###   ########.fr       */
+/*   Updated: 2026/09/22 12:05:15 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,6 @@ static char	*input_init(int *status, t_env *env)
 	if (g_signal_global_variable == 1)
 		*status = 130;
 	g_signal_global_variable = 0;
-	// signal(SIGINT, signalhandler);
 	message = loop_message();
 	if (!message)
 		return (NULL);
