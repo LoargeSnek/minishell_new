@@ -32,7 +32,7 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 		heredoc = initiate_heredoc(data, env);
 		if (heredoc != NULL)
 		{
-			signal(SIGINT, signal_exec_handler);
+			// signal(SIGINT, signal_exec_handler);
 			*status = output_main(data, env, heredoc);
 			close_and_destroy(&heredoc);
 		}
@@ -68,7 +68,7 @@ static char	*input_init(int *status, t_env *env)
 	if (g_signal_global_variable == 1)
 		*status = 130;
 	g_signal_global_variable = 0;
-	signal(SIGINT, signalhandler);
+	// signal(SIGINT, signalhandler);
 	message = loop_message();
 	if (!message)
 		return (NULL);

@@ -38,16 +38,16 @@ static char	*join_path(char *dir, int dir_len, char *name)
 static char	*get_path(char **env)
 {
 	int		i;
-	char	*default_path;
+	// char	*default_path;
 
-	default_path = "/usr/local/bin:/usr/bin:/bin";
-	if (!env)
-		return (default_path);
+	// default_path = "/usr/local/bin:/usr/bin:/bin";
+	// if (!env)
+	// 	return (default_path);
 	i = 0;
 	while (env[i] && ft_strncmp(env[i], "PATH=", 5) != 0)
 		i++;
 	if (!env[i])
-		return (default_path);
+		return (NULL); // not default_path
 	return (env[i] + 5);
 }
 
