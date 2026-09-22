@@ -26,7 +26,7 @@ static int	final_run_b(t_bc bc, char **args, t_hd *hd)
 	return (status);
 }
 
-static int	final_run_c(t_bc bc, char **args, t_hd *hd)
+static int	final_run_c(t_bc bc, char **args, t_hd *hd, int *fds)
 {
 	pid_t	goo;
 	int		status;
@@ -37,6 +37,8 @@ static int	final_run_c(t_bc bc, char **args, t_hd *hd)
 		goo = fork();
 		if (goo == 0)
 		{
+			close(fds[0]);
+			close(fds[1]);
 			close_and_destroy(&hd);
 			cmd(bc.data->cmd_path, args, bc.env, bc);
 		}
@@ -97,7 +99,7 @@ int	final_run_ifs(t_bc bc, t_fr_c fr, int *status)
 			*status = 127;
 		}
 		else
-			*status = final_run_c(bc, fr.args, fr.hd);
+			*status = final_run_c(bc, fr.args, fr.hd, fr.fds);
 		return (1);
 	}
 	return (0);
