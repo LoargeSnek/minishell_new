@@ -76,23 +76,13 @@ char	*stitch(char *fh, char *num, char *sh)
 	return (new);
 }
 
-char	*status_expand(char *s, int status)
+static char	*make_new(char *s, int i, int status)
 {
 	char	*num;
 	char	*new;
 	char	*fh;
 	char	*sh;
-	int		i;
 
-	i = 0;
-	while (s[i] != '\0')
-	{
-		if (s[i] == '$' && s[i + 1] == '?' && is_in_squotes(s, i, i + 1) == 0)
-			break ;
-		i++;
-	}
-	if (s[i] == '\0')
-		return (s);
 	num = ft_itoa(status);
 	if (i == 0)
 		fh = NULL;
@@ -100,6 +90,29 @@ char	*status_expand(char *s, int status)
 		fh = first_half(s, i);
 	sh = sec_half(s, i + 2);
 	new = stitch(fh, num, sh);
-	free(s);
+	return (new);
+}
+
+char	*status_expand(char *s, int status)
+{
+	char	*new;
+	int		i;
+
+	i = 0;
+	while (s[i] != '\0')
+	{
+		while (s[i] != '\0')
+		{
+			if (s[i] == '$' && s[i + 1] == '?'
+				&& is_in_squotes(s, i, i + 1) == 0)
+				break ;
+			i++;
+		}
+		if (s[i] == '\0')
+			return (s);
+		new = make_new(s, i, status);
+		free(s);
+		s = new;
+	}
 	return (new);
 }
