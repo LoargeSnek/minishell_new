@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   add_tokens_utils.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 09:39:23 by anton             #+#    #+#             */
-/*   Updated: 2026/09/22 09:42:29 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/25 14:56:37 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	add_word_tokens(t_data **head, char *input, t_add_token *add)
 	int				field;
 
 	quotes = NOQUOTES;
-	fields = parse_words(input, &add->i, &quotes, add->env);
+	fields = parse_words(input, &add->i, &quotes, add->env, add->hd_del);
 	if (!fields)
 		return (0);
 	field = -1;

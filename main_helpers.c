@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_helpers.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 12:29:15 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/18 12:29:19 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/25 16:29:49 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,9 @@ static char	*get_envp(char **envp, int index)
 	int		l;
 
 	l = 0;
-	while (envp[index][l] != '=')
+	if (!envp || !(*envp))
+		return (NULL);
+	while (envp[index] && envp[index][l] != '=')
 		l++;
 	str = malloc((l + 1) * sizeof(char));
 	if (!str)
@@ -83,6 +85,8 @@ t_env	*create_env_list(char **envp)
 	t_env	*first;
 	int		i;
 
+	if (!envp || !(*envp))
+		return (NULL);
 	i = 0;
 	first = ft_lstnew(get_envp(envp, i), strdup(envp[i]));
 	if (!first)

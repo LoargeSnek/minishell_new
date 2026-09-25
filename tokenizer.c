@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   tokenizer.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/31 14:17:09 by anton             #+#    #+#             */
-/*   Updated: 2026/09/22 10:20:50 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/25 15:04:31 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ static t_add_token	tokenizer_init(t_data **head, char **env)
 	add_token.i = 0;
 	add_token.env = env;
 	add_token.command_seen = 0;
+	add_token.hd_del = 0;
 	add_token.expect_redir_target = 0;
 	return (add_token);
 }
@@ -41,7 +42,11 @@ static int	operator_token_util(char *input, t_add_token *add_token,
 		add_token->expect_redir_target = 0;
 	}
 	else
+	{
+		if (operator == HEREDOC)
+			add_token->hd_del = 1;
 		add_token->expect_redir_target = 1;
+	}
 	return (1);
 }
 
@@ -56,6 +61,7 @@ static int	word_token_util(t_add_token *add_token, t_data **head, char *input)
 	if (!add_token->expect_redir_target)
 		add_token->command_seen = 1;
 	add_token->expect_redir_target = 0;
+	add_token->hd_del = 0;
 	return (1);
 }
 

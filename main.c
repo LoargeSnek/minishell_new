@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 13:04:13 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/22 12:05:15 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/25 16:31:07 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -101,8 +101,6 @@ int	main(int argc, char **argv, char **envp)
 		return (0);
 	signals_and_such();
 	env = create_env_list(envp);
-	if (!env)
-		return (1);
 	while (1)
 	{
 		input = input_init(&status, env);

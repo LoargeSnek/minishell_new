@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/22 12:37:32 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/25 15:02:31 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,11 @@ static void	reuw(char **fields, int *count,
 }
 
 static int	fields_from_plain(t_parse_words *pw_util,
-		t_fields_from_plain_words *ffpw, char ***fields, int *count)
+		t_fields_from_plain_words *ffpw, char ***fields, int *count, int hd_del)
 {
 	t_split_result	*result;
 
-	result = parse_plain_part(ffpw->input, ffpw->i, ffpw->env);
+	result = parse_plain_part(ffpw->input, ffpw->i, ffpw->env, hd_del);
 	if (!result)
 		return (0);
 	pw_util->split_tail = result->trailing_ws;
@@ -71,7 +71,7 @@ static t_fields_from_plain_words	new_ffwp(char *input, int *i, char **env)
 }
 
 char	**parse_words(char *input, int *i, enum e_quotes *quotes,
-		char **env)
+		char **env, int hd_del)
 {
 	char						**fields;
 	char						*part;
@@ -86,13 +86,13 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 	{
 		if (input[*i] == '\'' || input[*i] == '\"')
 		{
-			part = parse_quoted_part(input, i, quotes, env);
+			part = parse_quoted_part(input, i, quotes, env, hd_del);
 			if (!part || !append_to_last(fields, count, part))
 				return (NULL);
 			pw_util.saw_quoted = 1;
 			pw_util.split_tail = 0;
 		}
-		else if (!fields_from_plain(&pw_util, &ffwp, &fields, &count))
+		else if (!fields_from_plain(&pw_util, &ffwp, &fields, &count, hd_del))
 			return (NULL);
 	}
 	if (pw_util.split_tail)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_export.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 13:19:00 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/31 13:19:01 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/25 16:46:12 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,8 @@ static void	actual_export(char *arg, t_env *env)
 		tmp = ft_lstlast(env);
 		new = ft_lstnew(name, ft_strdup(arg));
 		new->ignore = 1;
+		if (!tmp)
+			tmp = new;
 		tmp->next = new;
 	}
 }

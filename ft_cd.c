@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_cd.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/07/31 14:54:08 by flaltens          #+#    #+#             */
-/*   Updated: 2026/07/31 14:54:10 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/25 16:39:49 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,6 +32,8 @@ static int	go_to_home(t_env *env)
 		return (1);
 	}
 	free(o_pwd->str);
+	if (!pwd)
+		return (0);
 	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
 	free(pwd->str);
 	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
@@ -82,9 +84,11 @@ static int	regular_cd(char **arg, t_env *env)
 		ft_putstr_fd(": No such file or directory\n", 2);
 		return (1);
 	}
-	free(o_pwd->str);
+	if (o_pwd)
+		free(o_pwd->str);
 	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
-	free(pwd->str);
+	if (pwd)
+		free(pwd->str);
 	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
 	return (0);
 }

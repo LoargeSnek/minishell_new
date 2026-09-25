@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/22 12:40:48 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/25 15:02:24 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,6 +55,7 @@ typedef struct s_add_token
 	char		**env;
 	int			command_seen;
 	int			expect_redir_target;
+	int			hd_del;
 	enum e_type	type;
 }	t_add_token;
 
@@ -101,7 +102,7 @@ t_data			*t_data_new(char *str, enum e_quotes quotes,
 //tokenizer utils
 int				is_operator(char c);
 char			**parse_words(char *input, int *i, enum e_quotes *quotes,
-					char **env);
+					char **env, int hd_del);
 int				is_builtin(char *str);
 int				is_operator(char c);
 int				operator_len(char *input);
@@ -109,8 +110,8 @@ enum e_type		operator_type(char *input);
 int				count_split_words(char *input);
 void			free_split_words(char **words, int count);
 char			*parse_quoted_part(char *input, int *i,
-					enum e_quotes *quotes, char **env);
-t_split_result	*parse_plain_part(char *input, int *i, char **env);
+					enum e_quotes *quotes, char **env, int hd_del);
+t_split_result	*parse_plain_part(char *input, int *i, char **env, int hd_del);
 int				add_operator_token(t_data **head, char *input,
 					t_add_token *add_token);
 int				add_word_tokens(t_data **head, char *input, t_add_token *add);

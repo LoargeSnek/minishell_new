@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 06:01:06 by anton             #+#    #+#             */
-/*   Updated: 2026/09/21 15:57:11 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/25 15:02:11 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,7 +71,7 @@ static t_split_result	*split_unquoted(char *input)
 	return (result->parts[count] = NULL, free(input), result);
 }
 
-t_split_result	*parse_plain_part(char *input, int *i, char **env)
+t_split_result	*parse_plain_part(char *input, int *i, char **env, int hd_del)
 {
 	char	*part;
 	int		start;
@@ -82,7 +82,8 @@ t_split_result	*parse_plain_part(char *input, int *i, char **env)
 		&& input[*i] != '\'' && input[*i] != '\"')
 		(*i)++;
 	part = ft_substr(input, start, *i - start);
-	part = expand(part, env);
+	if (!hd_del)
+		part = expand(part, env);
 	if (!part)
 		return (NULL);
 	return (split_unquoted(part));
