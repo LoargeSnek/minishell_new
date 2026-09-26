@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 13:22:20 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/26 14:10:27 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 14:43:29 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,8 +24,7 @@ void	find_rd(char *s, int *i)
 {
 	while (s[*i] != '\0')
 	{
-		if (!is_in_quotes(s + *i, 0,
-				ft_strlen(s)) && is_rd(s[*i]) == 1)
+		if (!char_in_quotes(s, *i) && is_rd(s[*i]) == 1)
 			return ;
 		*i += 1;
 	}
@@ -74,7 +73,7 @@ int	rd_check(char *s)
 	i = 0;
 	while (s[i] != '\0' && is_ws(s[i]) == 1)
 		i++;
-	if (!is_in_quotes(s + i, 0, ft_strlen(s)) && (s[i] == '<'
+	if (!char_in_quotes(s, i) && (s[i] == '<'
 			|| (s[i] == '<' && s[i + 1] == '<') || s[i] == '>'
 			|| (s[i] == '>' && s[i + 1] == '>') || (s[i] == '>' && s[i + 1]
 				== '<') || (s[i] == '<' && s[i + 1] == '>')))
