@@ -41,7 +41,7 @@ typedef struct s_fds
 typedef struct s_bc
 {
 	t_data	*data;
-	t_env	*env;
+	t_env	**env;
 }			t_bc;
 
 typedef struct s_hd
@@ -62,7 +62,7 @@ typedef struct s_fr_c
 
 t_data		*tokenizer_main(char *input, char **env);
 char		**make_args_export(t_data *data);
-int			output_main(t_data *data, t_env *env, t_hd *heredoc);
+int			output_main(t_data *data, t_env **env, t_hd *heredoc);
 int			builtin(t_bc bc, char **args, int child, t_hd *hd);
 int			prep_redir(t_bc bc, int *static_var, t_hd *hd);
 void		freelist(t_data **list);
@@ -83,7 +83,7 @@ void		close_hd(t_hd *heredoc);
 int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *fds);
 
 //bc utils
-t_bc		make_bc(t_data *data, t_env *env);
+t_bc		make_bc(t_data *data, t_env **env);
 t_fr_c		make_fr(char **args, int *fds, t_hd *hd);
 
 //main helpers
@@ -118,7 +118,7 @@ int			check_rd(t_data *data, char m);
 void		check_rd_exit(t_data *data, char m);
 
 // single_run
-void		single_run(t_data *data, t_env *env, int *static_var, t_hd *hd);
+void		single_run(t_data *data, t_env **env, int *static_var, t_hd *hd);
 void		single_run_b(t_bc bc, int *static_var, t_hd *hd);
 void		single_run_c(t_bc bc, int *static_var, t_hd *hd, int *fds);
 
@@ -149,7 +149,7 @@ int			ft_strcmp(const char *s1, const char *s2);
 t_env		*fetch(char *name, t_env *env);
 
 // export
-int			ft_export(char **arg, t_env *env);
+int			ft_export(char **arg, t_env **env);
 void		ft_export_no_args(t_env *env);
 int			is_valid_identifier(char *s);
 int			islegalenvname(char *s);
@@ -162,8 +162,8 @@ int			ft_env(t_env *env, char **args);
 int			ft_pwd(void);
 
 // unset
-int			ft_unset(t_env *env, char **args);
-void		main_loop_unset(t_env *env, char *arg);
+int			ft_unset(t_env **env, char **args);
+void		main_loop_unset(t_env **env, char *arg);
 
 // echo
 int			ft_echo(t_data *args);

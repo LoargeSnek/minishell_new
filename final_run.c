@@ -40,7 +40,7 @@ static int	final_run_c(t_bc bc, char **args, t_hd *hd, int *fds)
 			close(fds[0]);
 			close(fds[1]);
 			close_and_destroy(&hd);
-			cmd(bc.data->cmd_path, args, bc.env, bc);
+			cmd(bc.data->cmd_path, args, *bc.env, bc);
 		}
 		waitpid(goo, &status, 0);
 	}

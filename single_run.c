@@ -54,7 +54,7 @@ static int	init_std(int std[2])
 	return (1);
 }
 
-void	single_run(t_data *data, t_env *env, int *static_var, t_hd *hd)
+void	single_run(t_data *data, t_env **env, int *static_var, t_hd *hd)
 {
 	int		std[2];
 	t_bc	bc;

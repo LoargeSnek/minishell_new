@@ -19,14 +19,14 @@ void	reset_free_list(t_data *data)
 	freelist(&data);
 }
 
-static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
+static void	builtin_2(t_data *data, char **args, t_env **env, int *status)
 {
 	if (args && ft_strcmp(data->str, "export") == 0)
 		*status = ft_export(make_args_export(data->next), env);
 	if (ft_strcmp(data->str, "env") == 0)
-		*status = ft_env(env, args);
+		*status = ft_env(*env, args);
 	if (args && ft_strcmp(data->str, "cd") == 0)
-		*status = ft_cd(args, env);
+		*status = ft_cd(args, *env);
 	if (ft_strcmp(data->str, "pwd") == 0)
 		*status = ft_pwd();
 	if (args && ft_strcmp(data->str, "echo") == 0)
@@ -51,7 +51,7 @@ int	builtin(t_bc bc, char **args, int child, t_hd *hd)
 			free_array(args);
 			reset_free_list(bc.data);
 			close_and_destroy(&hd);
-			actual_exit(bc.env, &exitcode, child);
+			actual_exit(*(bc.env), &exitcode, child);
 		}
 		else
 			status = ret;

@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-t_bc	make_bc(t_data *data, t_env *env)
+t_bc	make_bc(t_data *data, t_env **env)
 {
 	t_bc	bc;
 

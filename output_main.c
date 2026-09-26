@@ -22,11 +22,11 @@ static int	output_main_3(t_bc bc, char **args, int *in_out, t_hd *hd)
 	close(in_out[1]);
 	close(in_out[0]);
 	if (bc.data && ft_strcmp(bc.data->str, "echo") == 0)
-		del_ignores(&bc.env);
+		del_ignores(bc.env);
 	return (status);
 }
 
-static int	main_loop_chunk(t_data *data, t_env *env, int *in_out, t_hd *hd)
+static int	main_loop_chunk(t_data *data, t_env **env, int *in_out, t_hd *hd)
 {
 	char	**args;
 	int		status;
@@ -84,7 +84,7 @@ void	single_run_prep(t_bc bc, t_hd *hd, int *status, char **args)
 		{
 			reset_free_list(bc.data);
 			close_and_destroy(&hd);
-			actual_exit(bc.env, &exitcode, 0);
+			actual_exit(*bc.env, &exitcode, 0);
 		}
 		else
 			*status = ret;
@@ -93,7 +93,7 @@ void	single_run_prep(t_bc bc, t_hd *hd, int *status, char **args)
 		single_run(bc.data, bc.env, status, hd);
 }
 
-int	output_main(t_data *data, t_env *env, t_hd *heredoc)
+int	output_main(t_data *data, t_env **env, t_hd *heredoc)
 {
 	char		**args;
 	static int	status = 0;

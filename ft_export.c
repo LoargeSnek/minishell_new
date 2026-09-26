@@ -30,7 +30,7 @@ static int	get_vi(char *arg)
 	return (-1);
 }
 
-static void	actual_export(char *arg, t_env *env)
+static void	actual_export(char *arg, t_env **env)
 {
 	t_env	*exists;
 	char	*name;
@@ -38,7 +38,7 @@ static void	actual_export(char *arg, t_env *env)
 	t_env	*new;
 
 	name = get_name(arg);
-	exists = fetch(name, env);
+	exists = fetch(name, *env);
 	if (exists != NULL)
 	{
 		free(exists->str);
@@ -47,16 +47,17 @@ static void	actual_export(char *arg, t_env *env)
 	}
 	else
 	{
-		tmp = ft_lstlast(env);
+		tmp = ft_lstlast(*env);
 		new = ft_lstnew(name, ft_strdup(arg));
 		new->ignore = 1;
 		if (!tmp)
-			tmp = new;
-		tmp->next = new;
+			*env = new;
+		else
+			tmp->next = new;
 	}
 }
 
-static int	main_loop(char **arg, t_env *env)
+static int	main_loop(char **arg, t_env **env)
 {
 	int	i;
 	int	vi;
@@ -75,13 +76,13 @@ static int	main_loop(char **arg, t_env *env)
 	return (0);
 }
 
-int	ft_export(char **arg, t_env *env)
+int	ft_export(char **arg, t_env **env)
 {
 	int	status;
 
 	if (arg[0] == NULL)
 	{
-		ft_export_no_args(env);
+		ft_export_no_args(*env);
 		free_array(arg);
 		return (0);
 	}

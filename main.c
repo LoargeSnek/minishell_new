@@ -12,7 +12,7 @@
 
 #include "minishell.h"
 
-static void	input_handler(char *input, t_env *env, int *status, char **tenv)
+static void	input_handler(char *input, t_env **env, int *status, char **tenv)
 {
 	t_data	*data;
 	t_hd	*heredoc;
@@ -29,7 +29,7 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 	{
 		free_array(tenv);
 		free(input);
-		heredoc = initiate_heredoc(data, env);
+		heredoc = initiate_heredoc(data, *env);
 		if (heredoc != NULL)
 		{
 			*status = output_main(data, env, heredoc);
@@ -37,14 +37,14 @@ static void	input_handler(char *input, t_env *env, int *status, char **tenv)
 		}
 	}
 	freelist(&data);
-	reset_ignore(env);
+	reset_ignore(*env);
 }
 
-static void	main_if(int *status, char *input, t_env *env)
+static void	main_if(int *status, char *input, t_env **env)
 {
 	char	**tenv;
 
-	tenv = list_to_arr(env);
+	tenv = list_to_arr(*env);
 	input = status_expand(input, *status);
 	if (input_check(input) == 1)
 	{
@@ -111,7 +111,7 @@ int	main(int argc, char **argv, char **envp)
 		if (input[0] == '\0')
 			input = free_input(input);
 		if (input != NULL)
-			main_if(&status, input, env);
+			main_if(&status, input, &env);
 	}
 	return (0);
 }

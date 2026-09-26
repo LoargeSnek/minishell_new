@@ -70,7 +70,7 @@ void	make_pipes_c(t_bc bc, char **args, int *fds, t_hd *hd)
 				close(fds[0]);
 				close(fds[1]);
 				close_and_destroy(&hd);
-				cmd(bc.data->cmd_path, args, bc.env, bc);
+				cmd(bc.data->cmd_path, args, *bc.env, bc);
 			}
 		}
 		dup2(p[0], 0);

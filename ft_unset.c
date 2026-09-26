@@ -21,27 +21,27 @@ static void	free_node(t_env *n)
 	free(n);
 }
 
-void	main_loop_unset(t_env *env, char *arg)
+void	main_loop_unset(t_env **env, char *arg)
 {
 	void	*head;
 	t_env	*rm;
 
-	head = env;
-	while (arg && env != NULL)
+	head = *env;
+	while (arg && *env != NULL)
 	{
-		if (env->next && ft_strcmp(env->next->name, arg) == 0)
+		if ((*env)->next && ft_strcmp((*env)->next->name, arg) == 0)
 		{
-			rm = env->next;
-			env->next = env->next->next;
-			env = head;
+			rm = (*env)->next;
+			(*env)->next = (*env)->next->next;
+			(*env) = head;
 			free_node(rm);
 			break ;
 		}
-		env = env->next;
+		(*env) = (*env)->next;
 	}
 }
 
-int	ft_unset(t_env *env, char **args)
+int	ft_unset(t_env **env, char **args)
 {
 	int		i;
 
