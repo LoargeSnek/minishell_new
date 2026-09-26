@@ -93,7 +93,7 @@ static int	regular_cd(char **arg, t_env *env)
 		free(o_pwd->str);
 		o_pwd->str = ft_strjoin("OLDPWD=", getcwd(buf, PATH_MAX));
 		if (!pwd)
-			main_loop_unset(env, o_pwd->name);
+			main_loop_unset(&env, o_pwd->name);
 	}
 	if (chdir(arg[0]) == -1)
 	{
