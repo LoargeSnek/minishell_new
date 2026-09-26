@@ -40,6 +40,17 @@ static int	go_to_home(t_env *env)
 	return (0);
 }
 
+static void	set_pwd(t_env *pwd)
+{
+	char	buf[PATH_MAX];
+
+	if (pwd)
+	{
+		free(pwd->str);
+		pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
+	}
+}
+
 static int	go_to_oldpwd(t_env *env)
 {
 	char	*tmp;
@@ -49,9 +60,10 @@ static int	go_to_oldpwd(t_env *env)
 
 	o_pwd = fetch("OLDPWD", env);
 	if (!o_pwd)
-		return (0);
+		return (ft_printf("minishell: cd: OLDPWD not set\n"), 0);
 	pwd = fetch("PWD", env);
-	tmp = get_value(o_pwd->str);
+	tmp = custom_get_value(o_pwd->str);
+	set_pwd(o_pwd);
 	if (tmp == NULL)
 		return (1);
 	if (chdir(tmp) == -1)
@@ -59,13 +71,12 @@ static int	go_to_oldpwd(t_env *env)
 		ft_putstr_fd("minishell: cd: ", 2);
 		ft_putstr_fd(tmp, 2);
 		ft_putstr_fd(": No such file or directory\n", 2);
+		free(tmp);
 		return (1);
 	}
-	free(o_pwd->str);
-	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
-	free(pwd->str);
-	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
-	ft_printf("%s\n", get_value(pwd->str));
+	free(tmp);
+	set_pwd(pwd);
+	ft_printf("%s\n", getcwd(buf, PATH_MAX));
 	return (0);
 }
 
@@ -77,6 +88,13 @@ static int	regular_cd(char **arg, t_env *env)
 
 	pwd = fetch("PWD", env);
 	o_pwd = fetch("OLDPWD", env);
+	if (o_pwd)
+	{
+		free(o_pwd->str);
+		o_pwd->str = ft_strjoin("OLDPWD=", getcwd(buf, PATH_MAX));
+		if (!pwd)
+			main_loop_unset(env, o_pwd->name);
+	}
 	if (chdir(arg[0]) == -1)
 	{
 		ft_putstr_fd("minishell: cd: ", 2);
@@ -84,12 +102,7 @@ static int	regular_cd(char **arg, t_env *env)
 		ft_putstr_fd(": No such file or directory\n", 2);
 		return (1);
 	}
-	if (o_pwd)
-		free(o_pwd->str);
-	o_pwd->str = ft_strjoin("OLDPWD=", get_value(pwd->str));
-	if (pwd)
-		free(pwd->str);
-	pwd->str = ft_strjoin("PWD=", getcwd(buf, PATH_MAX));
+	set_pwd(pwd);
 	return (0);
 }
 

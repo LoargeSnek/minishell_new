@@ -12,17 +12,10 @@
 
 #include "minishell.h"
 
-int	ft_pwd(t_env *env)
+int	ft_pwd(void)
 {
-	t_env	*pwd;
-	char	*cwd;
+	char	buf[PATH_MAX];
 
-	pwd = fetch("PWD", env);
-	if (!pwd)
-		return (0);
-	cwd = get_value(pwd->str);
-	if (!cwd)
-		return (1);
-	ft_printf("%s\n", cwd);
+	ft_printf("%s\n", getcwd(buf, PATH_MAX));
 	return (0);
 }

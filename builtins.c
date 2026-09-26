@@ -28,7 +28,7 @@ static void	builtin_2(t_data *data, char **args, t_env *env, int *status)
 	if (args && ft_strcmp(data->str, "cd") == 0)
 		*status = ft_cd(args, env);
 	if (ft_strcmp(data->str, "pwd") == 0)
-		*status = ft_pwd(env);
+		*status = ft_pwd();
 	if (args && ft_strcmp(data->str, "echo") == 0)
 		*status = ft_echo(data);
 	if (args && ft_strcmp(data->str, "unset") == 0 && args[0] != NULL)

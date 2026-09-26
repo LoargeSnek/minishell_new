@@ -159,10 +159,11 @@ int			find_equals(char *arg);
 int			ft_env(t_env *env, char **args);
 
 // pwd
-int			ft_pwd(t_env *env);
+int			ft_pwd(void);
 
 // unset
 int			ft_unset(t_env *env, char **args);
+void		main_loop_unset(t_env *env, char *arg);
 
 // echo
 int			ft_echo(t_data *args);
@@ -173,6 +174,7 @@ void		actual_exit(t_env *env, int *exitcode, int child);
 
 // cd
 int			ft_cd(char **arg, t_env *env);
+char		*custom_get_value(char *str);
 
 //heredoc expansion
 char		*stitch(char *fh, char *num, char *sh);

@@ -21,7 +21,7 @@ static void	free_node(t_env *n)
 	free(n);
 }
 
-static void	main_loop(t_env *env, char *arg)
+void	main_loop_unset(t_env *env, char *arg)
 {
 	void	*head;
 	t_env	*rm;
@@ -50,7 +50,7 @@ int	ft_unset(t_env *env, char **args)
 		return (0);
 	while (args[i])
 	{
-		main_loop(env, args[i]);
+		main_loop_unset(env, args[i]);
 		i++;
 	}
 	free_array(args);
