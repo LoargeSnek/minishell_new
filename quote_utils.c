@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/26 13:52:09 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/26 15:07:40 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 15:43:15 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,6 @@ static int	char_in_quotes_q(char *s, int c, char q)
 	}
 	return (0);
 }
-
 
 int	char_in_quotes(char *s, int c)
 {
