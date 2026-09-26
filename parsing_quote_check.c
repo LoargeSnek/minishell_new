@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_quote_check.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 13:22:30 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/25 13:22:34 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/26 13:37:51 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,8 @@ int	quote_check(char *input)
 	int	dq;
 	int	i;
 
+	if (!input)
+		return (0);
 	i = 0;
 	sq = 0;
 	dq = 0;
