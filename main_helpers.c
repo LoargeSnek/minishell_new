@@ -86,7 +86,7 @@ t_env	*create_env_list(char **envp)
 	int		i;
 
 	if (!envp || !(*envp))
-		return (NULL);
+		return (default_env());
 	i = 0;
 	first = ft_lstnew(get_envp(envp, i), strdup(envp[i]));
 	if (!first)

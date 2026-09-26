@@ -78,6 +78,7 @@ void		reset_free_list(t_data *data);
 char		*set_variables(char **argv);
 int			wordcount(const char *s, char c);
 void		close_hd(t_hd *heredoc);
+t_env		*default_env(void);
 
 //single_run_utils
 int			single_run_main_loop(t_bc bc, int *static_var, t_fr_c fr, int *fds);

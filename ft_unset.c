@@ -39,6 +39,7 @@ void	main_loop_unset(t_env **env, char *arg)
 		}
 		(*env) = (*env)->next;
 	}
+	(*env) = head;
 }
 
 int	ft_unset(t_env **env, char **args)

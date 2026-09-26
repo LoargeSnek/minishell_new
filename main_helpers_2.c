@@ -71,3 +71,17 @@ char	*loop_message(t_env *env)
 	free(tmp);
 	return (display);
 }
+t_env	*default_env(void)
+{
+	t_env	*first;
+	char	buf[PATH_MAX];
+
+	first = ft_lstnew(ft_strdup("PWD"), ft_strjoin("PWD=", getcwd(buf, PATH_MAX)));
+	if (!first)
+		return (NULL);
+	first->next = ft_lstnew(ft_strdup("SHLVL"), ft_strdup("SHLVL=1"));
+	if (!first->next)
+		return (first);
+	first->next->next = ft_lstnew(ft_strdup("_"), ft_strdup("_=/usr/bin/env"));
+	return (first);
+}

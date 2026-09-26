@@ -21,7 +21,7 @@ static int	go_to_home(t_env *env)
 
 	home = fetch("HOME", env);
 	if (!home)
-		return (0);
+		return (ft_putstr_fd("minishell: cd: HOME not set\n", 2), 1);
 	pwd = fetch("PWD", env);
 	o_pwd = fetch("OLDPWD", env);
 	if (chdir(get_value(home->str)) == -1)
@@ -60,7 +60,7 @@ static int	go_to_oldpwd(t_env *env)
 
 	o_pwd = fetch("OLDPWD", env);
 	if (!o_pwd)
-		return (ft_printf("minishell: cd: OLDPWD not set\n"), 0);
+		return (ft_putstr_fd("minishell: cd: OLDPWD not set\n", 2), 0);
 	pwd = fetch("PWD", env);
 	tmp = custom_get_value(o_pwd->str);
 	set_pwd(o_pwd);
