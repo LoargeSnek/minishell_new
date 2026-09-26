@@ -67,7 +67,7 @@ static char	*input_init(int *status, t_env *env)
 	if (g_signal_global_variable == 1)
 		*status = 130;
 	g_signal_global_variable = 0;
-	message = loop_message();
+	message = loop_message(env);
 	if (!message)
 		return (NULL);
 	input = readline(message);

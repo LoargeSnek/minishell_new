@@ -55,13 +55,18 @@ void	reset_ignore(t_env *env)
 	}
 }
 
-char	*loop_message(void)
+char	*loop_message(t_env *env)
 {
 	char	*display;
 	char	buf[PATH_MAX];
 	char	*tmp;
 
-	tmp = ft_strjoin("minishell> ", getcwd(buf, 1024));
+	tmp = ft_strjoin("minishell> ", getcwd(buf, PATH_MAX));
+	if (!getcwd(buf, PATH_MAX) && fetch("PWD", env))
+	{
+		free(tmp);
+		tmp = ft_strjoin("minishell> ", get_value(fetch("PWD", env)->str));
+	}
 	display = ft_strjoin(tmp, ": ");
 	free(tmp);
 	return (display);

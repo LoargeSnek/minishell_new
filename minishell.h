@@ -88,7 +88,7 @@ t_fr_c		make_fr(char **args, int *fds, t_hd *hd);
 
 //main helpers
 t_env		*create_env_list(char **envp);
-char		*loop_message(void);
+char		*loop_message(t_env *env);
 char		**list_to_arr(t_env *env);
 char		*status_expand(char *str, int status);
 void		reset_ignore(t_env *env);

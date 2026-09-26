@@ -15,7 +15,7 @@ Every shell command works both with relative and absolute Paths.
 
 - ctrl-C displays a new prompt on a new Line or cancels a current Process.
 - ctrl-D exits the Shell or cancells a current Process.
-- ctrl-\ does nothing
+- ctrl-\ does nothing in interactive Mode and quits ongoing Prozesses.
 
 
 ### GLOBAL VARIABLE:
@@ -121,7 +121,8 @@ after opening minishell you can try running:\
 .\
 .
 
-### IMPORTANT NOTE:
+
+### IMPORTANT NOTES:
 
 The Readline Function, which is used both for standard input as well as Heredoc inherently causes Memory Leaks, (same with the add_history function). In order to check for Leaks properly you may need a Suppression File.
 

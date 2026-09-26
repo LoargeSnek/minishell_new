@@ -18,20 +18,18 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	l;
 	size_t	i;
 
-	if (!s1 || !s2)
-		return (NULL);
 	l = ft_strlen(s1) + ft_strlen(s2) + 1;
 	r = (char *)malloc(l * sizeof(char));
 	if (!r)
 		return (NULL);
 	l = 0;
 	i = 0;
-	while (s1[i] != '\0')
+	while (s1 && s1[i] != '\0')
 	{
 		r[i] = s1[i];
 		i++;
 	}
-	while (s2[l] != '\0')
+	while (s2 && s2[l] != '\0')
 		r[i++] = s2[l++];
 	r[i] = '\0';
 	return (r);
