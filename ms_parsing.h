@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 12:59:35 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/25 15:02:24 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 11:50:07 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +70,7 @@ typedef struct s_fields_from_plain_words
 	char	*input;
 	int		*i;
 	char	**env;
+	int		hd_del;
 }	t_fields_from_plain_words;
 
 //status_expand
@@ -102,7 +103,7 @@ t_data			*t_data_new(char *str, enum e_quotes quotes,
 //tokenizer utils
 int				is_operator(char c);
 char			**parse_words(char *input, int *i, enum e_quotes *quotes,
-					char **env, int hd_del);
+					t_add_token add);
 int				is_builtin(char *str);
 int				is_operator(char c);
 int				operator_len(char *input);
@@ -110,7 +111,7 @@ enum e_type		operator_type(char *input);
 int				count_split_words(char *input);
 void			free_split_words(char **words, int count);
 char			*parse_quoted_part(char *input, int *i,
-					enum e_quotes *quotes, char **env, int hd_del);
+					enum e_quotes *quotes, t_add_token add);
 t_split_result	*parse_plain_part(char *input, int *i, char **env, int hd_del);
 int				add_operator_token(t_data **head, char *input,
 					t_add_token *add_token);

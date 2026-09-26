@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/07 13:02:43 by anton             #+#    #+#             */
-/*   Updated: 2026/09/25 15:02:31 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 11:52:21 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,11 +47,11 @@ static void	reuw(char **fields, int *count,
 }
 
 static int	fields_from_plain(t_parse_words *pw_util,
-		t_fields_from_plain_words *ffpw, char ***fields, int *count, int hd_del)
+		t_fields_from_plain_words *ffpw, char ***fields, int *count)
 {
 	t_split_result	*result;
 
-	result = parse_plain_part(ffpw->input, ffpw->i, ffpw->env, hd_del);
+	result = parse_plain_part(ffpw->input, ffpw->i, ffpw->env, ffpw->hd_del);
 	if (!result)
 		return (0);
 	pw_util->split_tail = result->trailing_ws;
@@ -60,18 +60,20 @@ static int	fields_from_plain(t_parse_words *pw_util,
 	return (1);
 }
 
-static t_fields_from_plain_words	new_ffwp(char *input, int *i, char **env)
+static t_fields_from_plain_words	new_ffwp(char *input, int *i,
+		t_add_token add)
 {
 	t_fields_from_plain_words	ffwp;
 
 	ffwp.input = input;
 	ffwp.i = i;
-	ffwp.env = env;
+	ffwp.env = add.env;
+	ffwp.hd_del = add.hd_del;
 	return (ffwp);
 }
 
 char	**parse_words(char *input, int *i, enum e_quotes *quotes,
-		char **env, int hd_del)
+			t_add_token add)
 {
 	char						**fields;
 	char						*part;
@@ -81,18 +83,18 @@ char	**parse_words(char *input, int *i, enum e_quotes *quotes,
 
 	if (!parse_words_init(&fields, &pw_util, &count))
 		return (NULL);
-	ffwp = new_ffwp(input, i, env);
+	ffwp = new_ffwp(input, i, add);
 	while (input[*i] && !is_ws(input[*i]) && !is_operator(input[*i]))
 	{
 		if (input[*i] == '\'' || input[*i] == '\"')
 		{
-			part = parse_quoted_part(input, i, quotes, env, hd_del);
+			part = parse_quoted_part(input, i, quotes, add);
 			if (!part || !append_to_last(fields, count, part))
 				return (NULL);
 			pw_util.saw_quoted = 1;
 			pw_util.split_tail = 0;
 		}
-		else if (!fields_from_plain(&pw_util, &ffwp, &fields, &count, hd_del))
+		else if (!fields_from_plain(&pw_util, &ffwp, &fields, &count))
 			return (NULL);
 	}
 	if (pw_util.split_tail)
