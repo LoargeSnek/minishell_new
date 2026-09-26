@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/06/11 13:08:32 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/20 22:27:47 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 14:43:05 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,6 +94,7 @@ char		**list_to_arr(t_env *env);
 char		*status_expand(char *str, int status);
 void		reset_ignore(t_env *env);
 int			is_in_squotes(char *s, int start, int end);
+int			char_in_quotes(char *s, int c);
 
 //signals
 int			signal_exec_handler(void);

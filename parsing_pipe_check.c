@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_pipe_check.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: anton <anton@student.42.fr>                +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/25 13:22:09 by flaltens          #+#    #+#             */
-/*   Updated: 2026/09/14 06:13:02 by anton            ###   ########.fr       */
+/*   Updated: 2026/09/26 13:38:24 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,6 +58,8 @@ int	pipe_check(char *input)
 	int	i;
 
 	i = 0;
+	if (!input)
+		return (0);
 	while (input[i] != '\0' && is_ws(input[i]) == 1)
 		i++;
 	if (input[i] == '|')

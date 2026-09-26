@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main_helpers_2.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: flaltens <flaltens@student.42.fr>          +#+  +:+       +#+        */
+/*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 12:34:31 by flaltens          #+#    #+#             */
-/*   Updated: 2026/08/18 12:34:34 by flaltens         ###   ########.fr       */
+/*   Updated: 2026/09/26 15:43:26 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,12 +71,14 @@ char	*loop_message(t_env *env)
 	free(tmp);
 	return (display);
 }
+
 t_env	*default_env(void)
 {
 	t_env	*first;
 	char	buf[PATH_MAX];
 
-	first = ft_lstnew(ft_strdup("PWD"), ft_strjoin("PWD=", getcwd(buf, PATH_MAX)));
+	first = ft_lstnew(ft_strdup("PWD"),
+			ft_strjoin("PWD=", getcwd(buf, PATH_MAX)));
 	if (!first)
 		return (NULL);
 	first->next = ft_lstnew(ft_strdup("SHLVL"), ft_strdup("SHLVL=1"));
