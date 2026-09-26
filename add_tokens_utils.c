@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/22 09:39:23 by anton             #+#    #+#             */
-/*   Updated: 2026/09/25 14:56:37 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 11:51:50 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,7 @@ int	add_word_tokens(t_data **head, char *input, t_add_token *add)
 	int				field;
 
 	quotes = NOQUOTES;
-	fields = parse_words(input, &add->i, &quotes, add->env, add->hd_del);
+	fields = parse_words(input, &add->i, &quotes, *add);
 	if (!fields)
 		return (0);
 	field = -1;

@@ -6,7 +6,7 @@
 /*   By: asadik <asadik@student.42.fr>              +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/14 06:02:54 by anton             #+#    #+#             */
-/*   Updated: 2026/09/25 15:00:50 by asadik           ###   ########.fr       */
+/*   Updated: 2026/09/26 11:48:32 by asadik           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	free_split_words(char **words, int count)
 }
 
 char	*parse_quoted_part(char *input, int *i,
-		enum e_quotes *quotes, char **env, int hd_del)
+		enum e_quotes *quotes, t_add_token add)
 {
 	char			quote;
 	char			*part;
@@ -62,8 +62,8 @@ char	*parse_quoted_part(char *input, int *i,
 	while (input[*i] && input[*i] != quote)
 		(*i)++;
 	part = ft_substr(input, start, *i - start);
-	if (current == DQUOTES && !hd_del)
-		part = expand(part, env);
+	if (current == DQUOTES && !add.hd_del)
+		part = expand(part, add.env);
 	if (input[*i] == quote)
 		(*i)++;
 	return (part);
