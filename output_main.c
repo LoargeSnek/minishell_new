@@ -35,9 +35,9 @@ static int	main_loop_chunk(t_data *data, t_env **env, int *in_out, t_hd *hd)
 	status = 0;
 	args = NULL;
 	bc = make_bc(data, env);
-	while (data)
+	while (bc.data)
 	{
-		if (data->type == BUILTIN || data->type == CMD)
+		if (bc.data->type == BUILTIN || bc.data->type == CMD)
 		{
 			status = is_command(bc, in_out, hd, args);
 			if (status == 1)
@@ -45,9 +45,9 @@ static int	main_loop_chunk(t_data *data, t_env **env, int *in_out, t_hd *hd)
 		}
 		else
 			status = 127;
-		if (!data->next || data->next->type == PIPE)
+		if (!bc.data->next || bc.data->next->type == PIPE)
 			break ;
-		data = data->next;
+		bc.data = bc.data->next;
 	}
 	return (status);
 }
