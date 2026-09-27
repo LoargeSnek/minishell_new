@@ -75,7 +75,7 @@ example: "pwd"
 
 #### EXPORT:
 
-export saves the given Argument as a Variable in the environement and needs the Format of *VariableName*=*VariableValue*. given no Arguments export displays the Environement in Alphabetically sorted order.
+export saves the given Argument as a Variable in the environement and needs the Format of *VariableName*=*VariableValue*. Given no Arguments export displays the Environement in Alphabetically sorted order. Exporting invalidly does not add an entry to the export list.
 
 example: "export TEST=Hello"
 
